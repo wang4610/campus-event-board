@@ -1,0 +1,68 @@
+/* 首页响应式适配 */
+@media (max-width: 768px) {
+  /* 轮播图适配 */
+  .carousel-item .bg-gradient-to-t {
+    padding: 4px 8px;
+  }
+  .carousel-item h3 {
+    font-size: 16px !important;
+  }
+  .carousel-item p {
+    font-size: 12px !important;
+    margin-bottom: 2px !important;
+  }
+  
+  /* 社团推荐适配 */
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  /* 页脚适配 */
+  footer .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* 倒计时适配 */
+  .countdown-num {
+    width: 6px !important;
+    height: 6px !important;
+    font-size: 10px !important;
+  }
+  
+  /* 社团推荐适配 */
+  .grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* 页脚适配 */
+  footer .grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* 导航栏适配 */
+  header .flex-col {
+    padding: 8px 0 !important;
+  }
+}
+
+/* 表单元素交互样式 */
+select, textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:focus, textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* 链接交互样式 */
+a {
+  transition: color 0.2s ease;
+}
+
+/* 按钮交互样式增强 */
+button {
+  transition: all 0.2s ease;
+}

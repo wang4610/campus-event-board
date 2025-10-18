@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部社团-校园活动平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .club-card {
+      transition: all 0.3s ease;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .club-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .nav-tab {
+      border-bottom: 3px solid transparent;
+    }
+    .nav-tab.active {
+      border-bottom-color: #3b82f6;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .pagination a {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.25rem;
+      margin: 0 0.25rem;
+    }
+    .pagination a.active {
+      background-color: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+    }
+    .category-tag {
+      font-size: 0.75rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+    }
+    .category-btn {
+      transition: all 0.2s ease;
+    }
+    .category-btn.active {
+      background-color: #3b82f6;
+      color: white;
+    }
+    .category-btn:not(.active) {
+      background-color: white;
+      border: 1px solid #e5e7eb;
+      color: #6b7280;
+    }
+    .category-btn:not(.active):hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏（含通用搜索） -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动平台</h1>
+      </a>
+      <!-- 通用搜索栏 -->
+      <div class="w-full md:w-1/2 relative">
+        <input 
+          type="text" 
+          class="global-search w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="搜索活动、讲座、社团..."
+        >
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+        <button class="search-btn absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600 px-2 py-1">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button id="user-menu-button" class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full">
+            <span class="hidden md:inline text-sm font-medium">李同学</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div id="user-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="my-clubs.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-users mr-2"></i>我的社团
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">设置</a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">退出登录</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 二级导航 -->
+    <div class="bg-white border-t border-gray-100">
+      <div class="container mx-auto px-4">
+        <nav class="flex overflow-x-auto">
+          <a href="index.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">首页</a>
+          <a href="event-category.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">活动分类</a>
+          <a href="all-clubs.html" class="nav-tab active px-5 py-3 text-gray-700 font-medium whitespace-nowrap">社团组织</a>
+          <a href="notice-list.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">校园公告</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <a href="index.html" class="text-sm text-gray-500 hover:text-blue-600"><i class="fa fa-arrow-left mr-1"></i>返回首页</a>
+        <h2 class="text-xl font-bold ml-0 md:ml-2">全部社团</h2>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="text-sm text-gray-500">共 <span class="font-semibold text-blue-600">24</span> 个社团</span>
+        <div class="relative">
+          <select id="sort-select" class="bg-white border border-gray-300 rounded-md py-1.5 px-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="recommend">推荐排序</option>
+            <option value="member-desc">成员数从多到少</option>
+            <option value="newest">最新加入</option>
+          </select>
+          <i class="fa fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-xs text-gray-400 pointer-events-none"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 社团分类标签 -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button class="category-btn active px-4 py-2 rounded-full text-sm" data-category="all">全部社团</button>
+      <button class="category-btn px-4 py-2 rounded-full text-sm" data-category="academic">学术科技</button>
+      <button class="category-btn px-4 py-2 rounded-full text-sm" data-category="culture">文化体育</button>
+      <button class="category-btn px-4 py-2 rounded-full text-sm" data-category="volunteer">志愿公益</button>
+      <button class="category-btn px-4 py-2 rounded-full text-sm" data-category="innovation">创新创业</button>
+      <button class="category-btn px-4 py-2 rounded-full text-sm" data-category="art">艺术爱好</button>
+      <button class="category-btn px-4 py-2 rounded-full text-sm" data-category="theory">理论学习</button>
+    </div>
+
+    <!-- 社团列表 -->
+    <div id="club-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 机器人社团（学术科技） -->
+      <div class="club-card bg-white shadow-sm" data-category="academic" data-members="235" data-join-time="2018">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=100" alt="机器人社团" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=robot-club" class="hover:text-blue-600">机器人社团</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 235名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2018年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">专注于机器人研发与竞赛，多次在全国大学生机器人大赛中获奖，定期开展技术培训和项目实践活动。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-blue-100 text-blue-800">学术科技</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 编程协会（学术科技） -->
+      <div class="club-card bg-white shadow-sm" data-category="academic" data-members="189" data-join-time="2019">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=106" alt="编程协会" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=program-club" class="hover:text-blue-600">编程协会</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 189名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2019年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">专注于程序设计与算法研究，每周组织算法培训，代表学校参加ACM等各类编程竞赛。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-blue-100 text-blue-800">学术科技</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 摄影协会（艺术爱好） -->
+      <div class="club-card bg-white shadow-sm" data-category="art" data-members="156" data-join-time="2015">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=101" alt="摄影协会" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=photo-club" class="hover:text-blue-600">摄影协会</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 156名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2015年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">致力于摄影艺术的推广与交流，定期组织外拍活动、摄影讲座和作品展览，拥有专业摄影设备可供成员借用。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-purple-100 text-purple-800">艺术爱好</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 辩论社（文化体育） -->
+      <div class="club-card bg-white shadow-sm" data-category="culture" data-members="98" data-join-time="2016">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=102" alt="辩论社" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=debate-club" class="hover:text-blue-600">辩论社</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 98名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2016年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">培养学生的逻辑思维与表达能力，每周开展辩论训练，代表学校参加各级辩论赛事，曾获辩论赛冠军。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-green-100 text-green-800">文化体育</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 篮球社（文化体育） -->
+      <div class="club-card bg-white shadow-sm" data-category="culture" data-members="205" data-join-time="2014">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=105" alt="篮球社" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=basketball-club" class="hover:text-blue-600">篮球社</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 205名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2014年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">校内最具影响力的体育社团之一，拥有5支男女代表队，每周固定训练3次，承办校级篮球联赛。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-red-100 text-red-800">文化体育</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 环保协会（志愿公益） -->
+      <div class="club-card bg-white shadow-sm" data-category="volunteer" data-members="142" data-join-time="2017">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=103" alt="环保协会" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=env-club" class="hover:text-blue-600">环保协会</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 142名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2017年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">倡导绿色环保理念，组织校园环保活动、垃圾分类宣传、自然保护区志愿服务等，为环保事业贡献力量。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-green-100 text-green-800">志愿公益</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 支教团（志愿公益） -->
+      <div class="club-card bg-white shadow-sm" data-category="volunteer" data-members="86" data-join-time="2020">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=107" alt="支教团" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=teach-club" class="hover:text-blue-600">支教团</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 86名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2020年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">组织大学生利用假期前往贫困地区开展支教活动，为当地学生提供课程辅导和素质教育支持。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-green-100 text-green-800">志愿公益</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 创业协会（创新创业） -->
+      <div class="club-card bg-white shadow-sm" data-category="innovation" data-members="112" data-join-time="2019">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=104" alt="创业协会" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=startup-club" class="hover:text-blue-600">创业协会</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 112名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2019年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">为有创业意愿的学生提供交流平台和资源支持，邀请成功企业家分享经验，组织创业计划竞赛。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-yellow-100 text-yellow-800">创新创业</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 天文社（学术科技） -->
+      <div class="club-card bg-white shadow-sm" data-category="academic" data-members="78" data-join-time="2021">
+        <div class="relative">
+          <img src="https://picsum.photos/600/300?random=108" alt="天文社" class="w-full h-48 object-cover">
+          <div class="absolute top-3 right-3">
+            <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-1">
+            <a href="club-detail.html?id=astronomy-club" class="hover:text-blue-600">天文社</a>
+          </h3>
+          <div class="flex items-center text-sm text-gray-500 mb-2">
+            <span class="mr-3"><i class="fa fa-users mr-1"></i> 78名成员</span>
+            <span><i class="fa fa-calendar mr-1"></i> 成立于2021年</span>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">探索宇宙奥秘，拥有多台天文望远镜，定期组织星空观测活动和天文知识讲座，举办天文摄影比赛。</p>
+          <div class="flex justify-between items-center">
+            <span class="category-tag bg-blue-100 text-blue-800">学术科技</span>
+            <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分页 -->
+    <div class="pagination flex justify-center mt-10">
+      <a href="#" class="hover:bg-gray-100"><i class="fa fa-angle-left"></i></a>
+      <a href="#" class="active">1</a>
+      <a href="#" class="hover:bg-gray-100">2</a>
+      <a href="#" class="hover:bg-gray-100">3</a>
+      <a href="#" class="hover:bg-gray-100"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+
+  <!-- 底部反馈与订阅栏 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-lg font-bold mb-3">活动反馈</h3>
+          <textarea 
+            id="feedback-text"
+            class="w-full p-2 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            rows="3"
+            placeholder="请输入您的建议或反馈..."
+          ></textarea>
+          <button id="feedback-btn" class="mt-3 px-4 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700">提交反馈</button>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-3">立即订阅</h3>
+          <input 
+            id="subscribe-email"
+            type="email" 
+            class="w-full p-2 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
+            placeholder="请输入您的邮箱"
+          >
+          <button id="subscribe-btn" class="px-4 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700">订阅活动通知</button>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-3">联系我们</h3>
+          <div class="text-sm space-y-2">
+            <p><i class="fa fa-phone mr-2"></i> 010-12345678</p>
+            <p><i class="fa fa-envelope mr-2"></i> contact@school-event.com</p>
+            <p><i class="fa fa-map-marker mr-2"></i> 校园活动中心301室</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 text-center text-sm text-gray-400">
+        © 2025 校园活动平台 版权所有 | 主办单位: 校团委 学生会
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 搜索功能
+    function handleSearch() {
+      const searchInput = document.querySelector('.global-search');
+      const keyword = searchInput.value.trim();
+      if (keyword) {
+        window.location.href = `search-results.html?keyword=${encodeURIComponent(keyword)}`;
+      }
+    }
+    document.querySelector('.global-search').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') handleSearch();
+    });
+    document.querySelector('.search-btn').addEventListener('click', handleSearch);
+
+    // 社团关注功能
+    document.querySelectorAll('.follow-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const isFollowing = this.innerHTML.includes('已关注');
+        if (isFollowing) {
+          this.innerHTML = '关注';
+          this.classList.remove('bg-gray-200', 'text-gray-700');
+          this.classList.add('bg-blue-600', 'text-white');
+        } else {
+          this.innerHTML = '已关注';
+          this.classList.remove('bg-blue-600', 'text-white');
+          this.classList.add('bg-gray-200', 'text-gray-700');
+        }
+      });
+    });
+
+    // 用户菜单
+    document.getElementById('user-menu-button').addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.toggle('hidden');
+    });
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('user-dropdown');
+      const btn = document.getElementById('user-menu-button');
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // 分类筛选功能实现
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const clubCards = document.querySelectorAll('.club-card');
+    const clubList = document.getElementById('club-list');
+    const sortSelect = document.getElementById('sort-select');
+
+    // 初始化分类按钮样式
+    categoryButtons.forEach(btn => {
+      if (!btn.classList.contains('active')) {
+        btn.classList.add('border', 'border-gray-300');
+      }
+    });
+
+    // 分类点击事件
+    categoryButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        // 更新按钮状态
+        categoryButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        
+        const selectedCategory = this.dataset.category;
+        
+        // 筛选并显示对应分类的社团
+        clubCards.forEach(card => {
+          if (selectedCategory === 'all' || card.dataset.category === selectedCategory) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        // 保持当前排序方式
+        sortClubs(sortSelect.value);
+      });
+    });
+
+    // 排序功能实现
+    function sortClubs(sortType) {
+      // 获取当前显示的社团
+      const visibleClubs = Array.from(clubCards).filter(card => card.style.display !== 'none');
+      
+      // 根据排序类型排序
+      switch(sortType) {
+        case 'member-desc':
+          // 按成员数从多到少
+          visibleClubs.sort((a, b) => b.dataset.members - a.dataset.members);
+          break;
+        case 'newest':
+          // 按成立时间从新到旧
+          visibleClubs.sort((a, b) => b.dataset.joinTime - a.dataset.joinTime);
+          break;
+        case 'recommend':
+        default:
+          // 推荐排序（默认顺序）
+          visibleClubs.sort((a, b) => {
+            // 推荐权重：学术科技 > 文化体育 > 其他
+            const categoryWeight = {
+              'academic': 3,
+              'culture': 2,
+              'volunteer': 1,
+              'innovation': 1,
+              'art': 1,
+              'theory': 1
+            };
+            return categoryWeight[b.dataset.category] - categoryWeight[a.dataset.category];
+          });
+      }
+
+      // 重新排列社团卡片
+      visibleClubs.forEach(club => {
+        clubList.appendChild(club);
+      });
+    }
+
+    // 监听排序下拉框变化
+    sortSelect.addEventListener('change', function() {
+      sortClubs(this.value);
+    });
+
+    // 反馈功能
+    document.getElementById('feedback-btn').addEventListener('click', function() {
+      const feedbackText = document.getElementById('feedback-text').value.trim();
+      if (feedbackText) {
+        alert('感谢您的反馈！我们会认真听取您的建议。');
+        document.getElementById('feedback-text').value = '';
+      } else {
+        alert('请输入反馈内容后再提交');
+      }
+    });
+
+    // 订阅功能
+    document.getElementById('subscribe-btn').addEventListener('click', function() {
+      const email = document.getElementById('subscribe-email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email && emailRegex.test(email)) {
+        alert('订阅成功！您将收到最新的活动通知。');
+        document.getElementById('subscribe-email').value = '';
+      } else {
+        alert('请输入有效的邮箱地址');
+      }
+    });
+  </script>
+</body>
+</html>

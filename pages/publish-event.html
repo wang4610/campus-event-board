@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发布活动 - 校园活动报告板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .form-input:focus {
+      @apply ring-2 ring-blue-500 border-blue-500;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动报告板</h1>
+      </a>
+      <div class="w-full md:w-1/2 relative">
+        <input type="text" placeholder="搜索活动、讲座、社团..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="relative group">
+          <button class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=10" alt="用户头像" class="h-8 w-8 rounded-full border-2 border-white shadow">
+            <span class="hidden md:inline text-sm font-medium">游客</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-50">
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-sign-in mr-2"></i>登录
+            </a>
+            <a href="register.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-user-plus mr-2"></i>注册
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="index.html" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回首页
+      </a>
+      <h2 class="text-xl font-bold">发布活动</h2>
+    </div>
+
+    <!-- 发布表单卡片 -->
+    <div class="bg-white rounded-xl shadow-sm p-6 md:p-8 max-w-4xl mx-auto">
+      <form id="event-form">
+        <!-- 活动基本信息 -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold mb-4 flex items-center">
+            <i class="fa fa-info-circle text-blue-600 mr-2"></i> 活动基本信息
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动标题 <span class="text-red-500">*</span></label>
+              <input type="text" placeholder="例如：校园歌手大赛、AI技术讲座" class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动类型 <span class="text-red-500">*</span></label>
+              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input" required>
+                <option value="">请选择活动类型</option>
+                <option value="academic">学术讲座</option>
+                <option value="sports">体育赛事</option>
+                <option value="art">文艺活动</option>
+                <option value="volunteer">志愿公益</option>
+                <option value="competition">竞赛活动</option>
+                <option value="other">其他活动</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动时间 <span class="text-red-500">*</span></label>
+              <input type="datetime-local" class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动时长 <span class="text-red-500">*</span></label>
+              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input" required>
+                <option value="">请选择活动时长</option>
+                <option value="1">1小时以内</option>
+                <option value="2">1-2小时</option>
+                <option value="3">2-3小时</option>
+                <option value="4">3-4小时</option>
+                <option value="5">4小时以上</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动地点 <span class="text-red-500">*</span></label>
+              <input type="text" placeholder="例如：学术报告厅A、体育馆主馆" class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">报名人数限制 <span class="text-red-500">*</span></label>
+              <input type="number" min="1" placeholder="例如：100（不限填0）" class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- 活动详情 -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold mb-4 flex items-center">
+            <i class="fa fa-file-text-o text-blue-600 mr-2"></i> 活动详情
+          </h3>
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动封面图 <span class="text-red-500">*</span></label>
+              <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-500 transition-colors">
+                <input type="file" id="cover-upload" class="hidden" accept="image/*">
+                <label for="cover-upload" class="cursor-pointer">
+                  <i class="fa fa-cloud-upload text-4xl text-gray-400 mb-2"></i>
+                  <p class="text-gray-600 mb-1">点击上传活动封面图</p>
+                  <p class="text-xs text-gray-500">支持JPG、PNG格式，建议尺寸1200×420px</p>
+                </label>
+                <div id="cover-preview" class="mt-4 hidden">
+                  <img src="" alt="封面预览" class="max-w-full max-h-48 mx-auto rounded-lg">
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动介绍 <span class="text-red-500">*</span></label>
+              <textarea rows="6" placeholder="详细介绍活动内容、背景、目的等" class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input" required></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">活动流程（可选）</label>
+              <textarea rows="4" placeholder="例如：19:00-19:30 签到入场；19:30-21:00 活动开展" class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">注意事项（可选）</label>
+              <textarea rows="3" placeholder="例如：需自带笔记本、穿运动服等" class="w-full px-4 py-2 border border-gray-300 rounded-lg form-input"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 提交审核 -->
+        <div class="flex justify-center mt-10">
+          <button type="button" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg mr-4 hover:bg-gray-300 transition-colors">
+            保存草稿
+          </button>
+          <button type="submit" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            提交审核
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      © 2025 校园活动报告板 版权所有 | 主办单位：校团委 学生会
+    </div>
+  </footer>
+
+  <!-- 表单脚本 -->
+  <script>
+    // 封面图预览
+    const coverUpload = document.getElementById('cover-upload');
+    const coverPreview = document.getElementById('cover-preview');
+    const coverImg = coverPreview.querySelector('img');
+
+    coverUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          coverImg.src = event.target.result;
+          coverPreview.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // 表单提交
+    const eventForm = document.getElementById('event-form');
+    eventForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // 模拟提交成功
+      alert('活动提交成功！等待管理员审核（1-2个工作日）');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的活动 - 校园活动平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .tab-active { background-color: #3b82f6; color: white; }
+    .tab-inactive { background-color: white; color: #3b82f6; border: 1px solid #3b82f6; }
+    .card-hover { transition: transform 0.3s; }
+    .card-hover:hover { transform: translateY(-3px); }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏（含通用搜索） -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动平台</h1>
+      </a>
+      <!-- 通用搜索栏 -->
+      <div class="w-full md:w-1/2 relative">
+        <input 
+          type="text" 
+          class="global-search w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="搜索活动、讲座、社团..."
+        >
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button id="user-menu-button" class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full">
+            <span class="hidden md:inline text-sm font-medium">李同学</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div id="user-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="all-clubs.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-users mr-2"></i>我的社团
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">设置</a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">退出登录</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 二级导航 -->
+    <div class="bg-white border-t border-gray-100">
+      <div class="container mx-auto px-4">
+        <nav class="flex overflow-x-auto">
+          <a href="index.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">首页</a>
+          <a href="event-category.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">活动分类</a>
+          <a href="all-clubs.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">社团组织</a>
+          <a href="notice-list.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">校园公告</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="index.html" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回首页
+      </a>
+      <h2 class="text-xl font-bold">我的活动</h2>
+    </div>
+
+    <!-- 标签切换 -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button class="tab-btn tab-active px-4 py-2 rounded-md" data-tab="all">全部活动</button>
+      <button class="tab-btn tab-inactive px-4 py-2 rounded-md" data-tab="joined">已报名</button>
+      <button class="tab-btn tab-inactive px-4 py-2 rounded-md" data-tab="created">已创建</button>
+      <button class="tab-btn tab-inactive px-4 py-2 rounded-md" data-tab="ended">已结束</button>
+    </div>
+
+    <!-- 全部活动内容 -->
+    <div class="tab-content" id="all-content">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 活动1 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=30" alt="篮球赛" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">校园篮球联赛决赛</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月30日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 体育馆</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">进行中</span>
+              <button class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">已报名</button>
+            </div>
+          </div>
+        </div>
+        <!-- 活动2 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=31" alt="AI讲座" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">人工智能前沿技术讲座</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月28日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 学术报告厅</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">未开始</span>
+              <button class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">已报名</button>
+            </div>
+          </div>
+        </div>
+        <!-- 活动3 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=32" alt="音乐节" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">2025校园音乐节</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月5日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 活动中心</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">未开始</span>
+              <button class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">已报名</button>
+            </div>
+          </div>
+        </div>
+        <!-- 活动4 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=33" alt="志愿者" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">社区敬老志愿者活动</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月20日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 阳光社区</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">已结束</span>
+              <button class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">已参与</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 已报名内容 -->
+    <div class="tab-content hidden" id="joined-content">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 活动1 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=30" alt="篮球赛" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">校园篮球联赛决赛</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月30日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 体育馆</span>
+            </div>
+            <button class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">已报名</button>
+          </div>
+        </div>
+        <!-- 活动2 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=31" alt="AI讲座" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">人工智能前沿技术讲座</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月28日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 学术报告厅</span>
+            </div>
+            <button class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">已报名</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 已创建内容 -->
+    <div class="tab-content hidden" id="created-content">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 活动1 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=34" alt="编程比赛" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">校园编程大赛</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月20日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 计算机楼</span>
+            </div>
+            <button class="text-xs bg-blue-600 text-white px-2 py-1 rounded">编辑活动</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 已结束内容 -->
+    <div class="tab-content hidden" id="ended-content">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 活动1 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=33" alt="志愿者" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">社区敬老志愿者活动</h4>
+            <div class="text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月20日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 阳光社区</span>
+            </div>
+            <button class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">已参与</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 通用搜索功能（所有页面共用逻辑）
+    document.querySelector('.global-search').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && this.value.trim()) {
+        window.location.href = `search-results.html?keyword=${encodeURIComponent(this.value.trim())}`;
+      }
+    });
+
+    // 标签切换功能
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        // 切换标签样式
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-inactive');
+        });
+        this.classList.remove('tab-inactive');
+        this.classList.add('tab-active');
+
+        // 切换内容显示
+        const tab = this.getAttribute('data-tab');
+        document.querySelectorAll('.tab-content').forEach(content => {
+          content.classList.add('hidden');
+        });
+        document.getElementById(`${tab}-content`).classList.remove('hidden');
+      });
+    });
+
+    // 用户菜单
+    document.getElementById('user-menu-button').addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.toggle('hidden');
+    });
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('user-dropdown');
+      const btn = document.getElementById('user-menu-button');
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

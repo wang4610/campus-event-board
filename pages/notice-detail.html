@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公告详情 - 校园活动报告板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="校园活动平台Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动报告板</h1>
+      </a>
+      <div class="w-full md:w-1/2 relative">
+        <input type="text" placeholder="搜索活动、讲座、社团..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full border-2 border-white shadow">
+            <span class="hidden md:inline text-sm font-medium">李同学（计算机学院）</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-cog mr-2"></i>设置
+            </a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="index.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-sign-out mr-2"></i>退出登录
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="notice-list.html" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回公告列表
+      </a>
+      <h2 class="text-xl font-bold">公告详情</h2>
+    </div>
+
+    <!-- 公告详情卡片 -->
+    <div class="bg-white rounded-xl shadow-sm p-6 md:p-8 max-w-4xl mx-auto">
+      <!-- 公告标题和信息 -->
+      <div class="mb-8 pb-6 border-b border-gray-100">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-2.5 py-1 bg-red-100 text-red-600 text-xs rounded-full">置顶</span>
+          <span class="px-2.5 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">重要通知</span>
+        </div>
+        <h3 id="notice-title" class="text-2xl font-bold mb-6">关于2026年寒假放假安排的通知</h3>
+        <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-gray-500">
+          <div class="flex items-center">
+            <i class="fa fa-building-o mr-2"></i>
+            <span>发布单位：学校办公室</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fa fa-calendar mr-2"></i>
+            <span id="notice-date">发布时间：2025-10-28</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fa fa-eye mr-2"></i>
+            <span>浏览次数：2568</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 公告内容 -->
+      <div id="notice-content" class="text-gray-700 leading-relaxed mb-8">
+        <p class="mb-4">根据学校工作安排，现将2026年寒假放假相关事宜通知如下：</p>
+        
+        <h4 class="font-bold text-lg mt-6 mb-3">一、放假时间</h4>
+        <p class="mb-4">学生：2026年1月15日至2月24日放假，2月25日、26日返校报到，2月27日正式上课。</p>
+        <p class="mb-4">教职工：2026年1月18日至2月21日放假，2月22日正式上班。</p>
+        
+        <h4 class="font-bold text-lg mt-6 mb-3">二、有关要求</h4>
+        <p class="mb-3">1. 各学院、各部门要在放假前组织一次安全检查，重点排查消防安全、用电安全、实验室安全等隐患，确保校园安全稳定。</p>
+        <p class="mb-3">2. 学生在离校前要整理好个人物品，关闭宿舍水电，锁好门窗，妥善保管贵重物品，注意人身和财产安全。</p>
+        <p class="mb-3">3. 寒假期间，学生不得擅自留校，确有特殊情况需留校的，须按规定办理留校手续，并严格遵守学校管理规定。</p>
+        <p class="mb-3">4. 各部门要安排好假期值班工作，值班人员要坚守岗位，认真履行职责，遇有重要情况及时报告并妥善处置。</p>
+        
+        <h4 class="font-bold text-lg mt-6 mb-3">三、其他事项</h4>
+        <p class="mb-3">1. 寒假期间，学校食堂、图书馆、校医院等服务设施将调整开放时间，请关注相关通知。</p>
+        <p class="mb-3">2. 学生处、保卫处等部门将设立24小时值班电话，及时处理学生相关事宜。</p>
+        <p class="mb-3">3. 新学期开学前，学生应按时返校，如有特殊情况不能按时返校的，须提前向所在学院请假。</p>
+        
+        <h4 class="font-bold text-lg mt-6 mb-3">四、联系方式</h4>
+        <p class="mb-3">学校总值班室：010-12345678</p>
+        <p class="mb-3">学生处：010-12345679</p>
+        <p class="mb-3">保卫处：010-12345680</p>
+        
+        <p class="mt-6">祝全校师生度过一个安全、愉快的寒假！</p>
+      </div>
+
+      <!-- 附件 -->
+      <div class="mb-8 pb-6 border-t border-b border-gray-100 pt-6">
+        <h4 class="font-medium mb-4">附件下载</h4>
+        <ul class="space-y-3">
+          <li class="flex items-center">
+            <i class="fa fa-file-pdf-o text-red-500 text-xl mr-3"></i>
+            <div class="flex-1">
+              <p class="text-gray-800">2026年寒假放假安排表.pdf</p>
+              <p class="text-xs text-gray-500">文件大小：1.2MB</p>
+            </div>
+            <a href="#" class="text-blue-600 hover:text-blue-700">
+              <i class="fa fa-download mr-1"></i> 下载
+            </a>
+          </li>
+          <li class="flex items-center">
+            <i class="fa fa-file-excel-o text-green-500 text-xl mr-3"></i>
+            <div class="flex-1">
+              <p class="text-gray-800">寒假留校学生申请表.xlsx</p>
+              <p class="text-xs text-gray-500">文件大小：356KB</p>
+            </div>
+            <a href="#" class="text-blue-600 hover:text-blue-700">
+              <i class="fa fa-download mr-1"></i> 下载
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 分享和操作 -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <button class="flex items-center gap-1 text-gray-500 hover:text-red-500 transition-colors">
+            <i class="fa fa-star-o"></i>
+            <span>收藏</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <span class="text-gray-500">分享：</span>
+            <a href="#" class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 hover:bg-green-200 transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 hover:bg-blue-200 transition-colors">
+              <i class="fa fa-qq"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 hover:bg-red-200 transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+          </div>
+        </div>
+        <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm flex items-center">
+          <i class="fa fa-print mr-2"></i> 打印此公告
+        </button>
+      </div>
+    </div>
+
+    <!-- 相关公告 -->
+    <div class="max-w-4xl mx-auto mt-8">
+      <h3 class="text-lg font-semibold mb-4">相关公告</h3>
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div class="divide-y divide-gray-100">
+          <a href="notice-detail.html?id=winter-safety" class="block p-4 hover:bg-gray-50 transition-colors">
+            <p class="font-medium">关于加强寒假期间学生安全工作的通知</p>
+            <p class="text-sm text-gray-500 mt-1">2025-10-27 · 学生处</p>
+          </a>
+          <a href="notice-detail.html?id=dormitory-check" class="block p-4 hover:bg-gray-50 transition-colors">
+            <p class="font-medium">关于寒假前学生宿舍安全检查的通知</p>
+            <p class="text-sm text-gray-500 mt-1">2025-10-26 · 后勤管理处</p>
+          </a>
+          <a href="notice-detail.html?id=spring-registration" class="block p-4 hover:bg-gray-50 transition-colors">
+            <p class="font-medium">2026年春季学期开学报到须知</p>
+            <p class="text-sm text-gray-500 mt-1">2025-10-25 · 教务处</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      © 2025 校园活动报告板 版权所有 | 主办单位：校团委 学生会
+    </div>
+  </footer>
+
+  <script>
+    // 获取URL参数

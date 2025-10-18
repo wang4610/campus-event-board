@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>热门活动 - 校园活动报告板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
+    @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="校园活动平台Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动报告板</h1>
+      </a>
+      <div class="w-full md:w-1/2 relative">
+        <input type="text" placeholder="搜索活动、讲座、社团..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full border-2 border-white shadow">
+            <span class="hidden md:inline text-sm font-medium">李同学（计算机学院）</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-cog mr-2"></i>设置
+            </a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="index.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-sign-out mr-2"></i>退出登录
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="index.html" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回首页
+      </a>
+      <h2 class="text-xl font-bold">热门活动</h2>
+    </div>
+
+    <!-- 筛选和排序 -->
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div class="flex flex-wrap gap-2">
+        <span class="text-sm text-gray-500">筛选：</span>
+        <button class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">全部类型</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">学术讲座</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">体育赛事</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">文艺活动</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">竞赛活动</button>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto">
+        <span class="text-sm text-gray-500">排序：</span>
+        <select class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option>热门程度</option>
+          <option>最新发布</option>
+          <option>即将开始</option>
+          <option>报名人数</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 热门活动列表 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="popular-events">
+      <!-- 热门活动1 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+        <div class="relative">
+          <img src="https://picsum.photos/400/240?random=4" alt="篮球赛" class="w-full h-48 object-cover">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-red-500 text-white text-xs rounded-full">进行中</div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-amber-500 text-white text-xs rounded-full flex items-center">
+            <i class="fa fa-fire mr-1"></i> 热门
+          </div>
+          <button class="absolute top-3 right-16 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors收藏按钮">
+            <i class="fa fa-heart-o"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <a href="event-detail.html?id=basketball-final">
+            <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">校园篮球联赛决赛</h4>
+          </a>
+          <div class="flex items-center text-xs text-gray-500 mb-3">
+            <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-10-30 19:00</span>
+            <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 体育馆主馆</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2">计算机学院VS管理学院，冠军争夺战，现场将有啦啦队表演和互动抽奖环节。</p>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center text-xs text-gray-500">
+              <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名320人</span>
+              <span class="flex items-center"><i class="fa fa-eye mr-1"></i> 865次浏览</span>
+            </div>
+            <a href="event-detail.html?id=basketball-final" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+              立即报名
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门活动2 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+        <div class="relative">
+          <img src="https://picsum.photos/400/240?random=7" alt="AI讲座" class="w-full h-48 object-cover">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-blue-500 text-white text-xs rounded-full">未开始</div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-amber-500 text-white text-xs rounded-full flex items-center">
+            <i class="fa fa-fire mr-1"></i> 热门
+          </div>
+          <button class="absolute top-3 right-16 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors收藏按钮">
+            <i class="fa fa-heart-o"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <a href="event-detail.html?id=ai-lecture">
+            <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">人工智能前沿技术讲座</h4>
+          </a>
+          <div class="flex items-center text-xs text-gray-500 mb-3">
+            <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-10-28 14:30</span>
+            <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 学术报告厅A</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2">邀请知名AI专家讲解大语言模型最新进展及应用，探讨AI在各行业的创新应用场景。</p>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center text-xs text-gray-500">
+              <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名128人</span>
+              <span class="flex items-center"><i class="fa fa-eye mr-1"></i> 326次浏览</span>
+            </div>
+            <a href="event-detail.html?id=ai-lecture" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+              立即报名
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门活动3 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+        <div class="relative">
+          <img src="https://picsum.photos/400/240?random=8" alt="音乐节" class="w-full h-48 object-cover">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-blue-500 text-white text-xs rounded-full">未开始</div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-amber-500 text-white text-xs rounded-full flex items-center">
+            <i class="fa fa-fire mr-1"></i> 热门
+          </div>
+          <button class="absolute top-3 right-16 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors收藏按钮">
+            <i class="fa fa-heart-o"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <a href="event-detail.html?id=music-festival">
+            <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">2025校园音乐节</h4>
+          </a>
+          <div class="flex items-center text-xs text-gray-500 mb-3">
+            <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-11-05 18:30</span>
+            <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 大学生活动中心</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2">汇聚校园歌手和乐队，带来流行、摇滚、民谣等多种风格的音乐盛宴，不容错过。</p>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center text-xs text-gray-500">
+              <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名520人</span>
+              <span class="flex items-center"><i class="fa fa-eye mr-1"></i> 1258次浏览</span>
+            </div>
+            <a href="event-detail.html?id=music-festival" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+              立即报名
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门活动4 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+        <div class="relative">
+          <img src="https://picsum.photos/400/240?random=9" alt="创业大赛" class="w-full h-48 object-cover">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-blue-500 text-white text-xs rounded-full">未开始</div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-amber-500 text-white text-xs rounded-full flex items-center">
+            <i class="fa fa-fire mr-1"></i> 热门
+          </div>
+          <button class="absolute top-3 right-16 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors收藏按钮">
+            <i class="fa fa-heart-o"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <a href="event-detail.html?id=startup-competition">
+            <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">校园创新创业大赛</h4>
+          </a>
+          <div class="flex items-center text-xs text-gray-500 mb-3">
+            <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-11-15 09:00</span>
+            <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 创新创业中心</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2">展示你的创业想法，赢取创业基金和导师指导，还有机会获得投资意向。</p>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center text-xs text-gray-500">
+              <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名86人</span>
+              <span class="flex items-center"><i class="fa fa-eye mr-1"></i> 425次浏览</span>
+            </div>
+            <a href="event-detail.html?id=startup-competition" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+              立即报名
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门活动5 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+        <div class="relative">
+          <img src="https://picsum.photos/400/240?random=10" alt="校园招聘会" class="w-full h-48 object-cover">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-blue-500 text-white text-xs rounded-full">未开始</div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-amber-500 text-white text-xs rounded-full flex items-center">
+            <i class="fa fa-fire mr-1"></i> 热门
+          </div>
+          <button class="absolute top-3 right-16 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors收藏按钮">
+            <i class="fa fa-heart-o"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <a href="event-detail.html?id=campus-recruitment">
+            <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">2026届校园招聘会</h4>
+          </a>
+          <div class="flex items-center text-xs text-gray-500 mb-3">
+            <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-11-20 09:00</span>
+            <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 体育馆</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2">超过100家企业参与，提供数千个就业岗位，涵盖各个专业领域，面向2026届毕业生。</p>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center text-xs text-gray-500">
+              <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名1250人</span>
+              <span class="flex items-center"><i class="fa fa-eye mr-1"></i> 3280次浏览</span>
+            </div>
+            <a href="event-detail.html?id=campus-recruitment" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+              立即报名
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门活动6 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+        <div class="relative">
+          <img src="https://picsum.photos/400/240?random=11" alt="校园开放日" class="w-full h-48 object-cover">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-blue-500 text-white text-xs rounded-full">未开始</div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-amber-500 text-white text-xs rounded-full flex items-center">
+            <i class="fa fa-fire mr-1"></i> 热门
+          </div>
+          <button class="absolute top-3 right-16 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors收藏按钮">
+            <i class="fa fa-heart-o"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <a href="event-detail.html?id=open-day">
+            <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">校园开放日活动</h4>
+          </a>
+          <div class="flex items-center text-xs text-gray-500 mb-3">
+            <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-11-25 08:30</span>
+            <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 全校范围内</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2">面向高中生和家长的校园开放日，展示学校风采，提供招生咨询，校园参观等活动。</p>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center text-xs text-gray-500">
+              <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名860人</span>
+              <span class="flex items-center"><i class="fa fa-eye mr-1"></i> 2150次浏览</span>
+            </div>
+            <a href="event-detail.html?id=open-day" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+              立即报名
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 加载更多 -->
+    <div class="mt-8 text-center">
+      <button id="load-more" class="px-6 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors inline-flex items-center">
+        <i class="fa fa-refresh mr-2"></i> 加载更多热门活动
+      </button>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      © 2025 校园活动报告板 版权所有 | 主办单位：校团委 学生会
+    </div>
+  </footer>
+
+  <script>
+    // 收藏功能
+    document.querySelectorAll('.收藏按钮').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const icon = btn.querySelector('i');
+        if (icon.classList.contains('fa-heart-o')) {
+          icon.classList.remove('fa-heart-o');
+          icon.classList.add('fa-heart');
+          btn.classList.add('text-red-500');
+          alert('收藏成功！活动已添加到您的收藏夹');
+        } else {
+          icon.classList.remove('fa-heart');
+          icon.classList.add('fa-heart-o');
+          btn.classList.remove('text-red-500');
+          alert('已取消收藏');
+        }
+      });
+    });
+
+    // 加载更多热门活动
+    document.getElementById('load-more').addEventListener('click', function() {
+      const button = this;
+      const eventList = document.getElementById('popular-events');
+      
+      // 显示加载状态
+      button.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 加载中...';
+      button.disabled = true;
+      
+      // 模拟加载延迟
+      setTimeout(() => {
+        // 更多热门活动数据
+        const moreEvents = [
+          {
+            id: 'art-exhibition',
+            title: '校园艺术作品展',
+            image: 'https://picsum.photos/400/240?random=12',
+            date: '2025-11-01 10:00',
+            location: '图书馆展厅',
+            description: '展示师生优秀艺术作品，包括绘画、雕塑、摄影等多种形式，免费开放参观。',
+            attendees: 215,
+            views: 586,
+            status: 'blue'
+          },
+          {
+            id: 'volunteer-day',
+            title: '校园志愿者日活动',
+            image: 'https://picsum.photos/400/240?random=13',
+            date: '2025-11-07 09:00',
+            location: '校园各处',
+            description: '组织校园志愿者开展环保、敬老、助学等公益活动，传递爱心，服务社会。',
+            attendees: 156,
+            views: 428,
+            status: 'blue'
+          },
+          {
+            id: 'debate-competition',
+            title: '大学生辩论赛决赛',
+            image: 'https://picsum.photos/400/240?random=14',
+            date: '2025-11-12 15:00',
+            location: '学术报告厅C',
+            description: '年度辩论赛总决赛，顶尖辩手巅峰对决，展现思辨能力和语言魅力。',
+            attendees: 280,
+            views: 752,
+            status: 'blue'
+          }
+        ];
+        
+        // 添加新活动到列表
+        moreEvents.forEach(event => {
+          const statusClass = event.status === 'red' ? 'bg-red-500' : 'bg-blue-500';
+          const statusText = event.status === 'red' ? '进行中' : '未开始';
+          
+          const eventHTML = `
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+              <div class="relative">
+                <img src="${event.image}" alt="${event.title}" class="w-full h-48 object-cover">
+                <div class="absolute top-3 left-3 px-2.5 py-1 ${statusClass} text-white text-xs rounded-full">${statusText}</div>
+                <div class="absolute top-3 right-3 px-2.5 py-1 bg-amber-500 text-white text-xs rounded-full flex items-center">
+                  <i class="fa fa-fire mr-1"></i> 热门
+                </div>
+                <button class="absolute top-3 right-16 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors收藏按钮">
+                  <i class="fa fa-heart-o"></i>
+                </button>
+              </div>
+              <div class="p-5">
+                <a href="event-detail.html?id=${event.id}">
+                  <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">${event.title}</h4>
+                </a>
+                <div class="flex items-center text-xs text-gray-500 mb-3">
+                  <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> ${event.date}</span>
+                  <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> ${event.location}</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-4 line-clamp-2">${event.description}</p>
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center text-xs text-gray-500">
+                    <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名${event.attendees}人</span>
+                    <span class="flex items-center"><i class="fa fa-eye mr-1"></i> ${event.views}次浏览</span>
+                  </div>
+                  <a href="event-detail.html?id=${event.id}" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+                    立即报名
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+          
+          eventList.insertAdjacentHTML('beforeend', eventHTML);
+        });
+        
+        // 恢复按钮状态
+        button.innerHTML = '<i class="fa fa-refresh mr-2"></i> 加载更多热门活动';
+        button.disabled = false;
+        
+        // 为新添加的活动绑定收藏事件
+        document.querySelectorAll('.收藏按钮:not([data-bound])').forEach(btn => {
+          btn.setAttribute('data-bound', 'true');
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fa-heart-o')) {
+              icon.classList.remove('fa-heart-o');
+              icon.classList.add('fa-heart');
+              btn.classList.add('text-red-500');
+              alert('收藏成功！活动已添加到您的收藏夹');
+            } else {
+              icon.classList.remove('fa-heart');
+              icon.classList.add('fa-heart-o');
+              btn.classList.remove('text-red-500');
+              alert('已取消收藏');
+            }
+          });
+        });
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
+    

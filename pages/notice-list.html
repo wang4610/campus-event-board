@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园公告 - 校园活动报告板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .notice-item { transition: all 0.2s ease; }
+    .notice-item:hover { background-color: rgba(59, 130, 246, 0.05); }
+    .notice-item.pinned { border-left: 4px solid #3B82F6; }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="校园活动平台Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动报告板</h1>
+      </a>
+      <div class="w-full md:w-1/2 relative">
+        <input type="text" placeholder="搜索活动、讲座、社团..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full border-2 border-white shadow">
+            <span class="hidden md:inline text-sm font-medium">李同学（计算机学院）</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-cog mr-2"></i>设置
+            </a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="index.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-sign-out mr-2"></i>退出登录
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="index.html" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回首页
+      </a>
+      <h2 class="text-xl font-bold">校园公告</h2>
+    </div>
+
+    <!-- 公告分类 -->
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+      <div class="flex flex-wrap gap-2">
+        <button class="px-3 py-1 bg-blue-600 text-white rounded-full text-sm">全部公告</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">重要通知</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">活动通知</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">社团公告</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">学术通知</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">考试信息</button>
+      </div>
+    </div>
+
+    <!-- 公告列表 -->
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+      <div class="divide-y divide-gray-100">
+        <!-- 置顶公告 -->
+        <a href="notice-detail.html?id=winter-vacation" class="block notice-item pinned">
+          <div class="p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center mb-2">
+                  <span class="px-2 py-0.5 bg-red-100 text-red-600 text-xs rounded-full mr-2">置顶</span>
+                  <h3 class="font-medium text-lg">关于2026年寒假放假安排的通知</h3>
+                </div>
+                <p class="text-gray-600 line-clamp-2 md:line-clamp-1">根据学校工作安排，现将2026年寒假放假相关事宜通知如下：一、放假时间：2026年1月15日至2月24日放假，2月25日、26日返校报到，2月27日正式上课...</p>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-gray-500 text-sm">2025-10-28</span>
+                <span class="mt-1 px-2 py-0.5 bg-blue-100 text-blue-600 text-xs rounded-full">重要通知</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 公告1 -->
+        <a href="notice-detail.html?id=sports-meet" class="block notice-item">
+          <div class="p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-medium text-lg mb-2">关于举办第30届校园运动会的通知</h3>
+                <p class="text-gray-600 line-clamp-2 md:line-clamp-1">为丰富校园文化生活，增强学生体质，学校决定举办第30届校园运动会。现将有关事宜通知如下：一、比赛时间：2025年11月15日至17日；二、比赛地点：学校体育场...</p>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-gray-500 text-sm">2025-10-26</span>
+                <span class="mt-1 px-2 py-0.5 bg-green-100 text-green-600 text-xs rounded-full">活动通知</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 公告2 -->
+        <a href="notice-detail.html?id=scholarship" class="block notice-item">
+          <div class="p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-medium text-lg mb-2">2025-2026学年第一学期奖学金评选通知</h3>
+                <p class="text-gray-600 line-clamp-2 md:line-clamp-1">根据《学校奖学金管理办法》，现将2025-2026学年第一学期奖学金评选工作有关事项通知如下：一、评选对象：全校全日制在读本科生、研究生；二、申请时间：2025年11月1日至11月10日...</p>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-gray-500 text-sm">2025-10-25</span>
+                <span class="mt-1 px-2 py-0.5 bg-blue-100 text-blue-600 text-xs rounded-full">重要通知</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 公告3 -->
+        <a href="notice-detail.html?id=club-recruitment" class="block notice-item">
+          <div class="p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-medium text-lg mb-2">关于开展2025年秋季学期社团招新工作的通知</h3>
+                <p class="text-gray-600 line-clamp-2 md:line-clamp-1">为丰富学生课余生活，推动校园文化建设，学校决定开展2025年秋季学期社团招新工作。现将有关事项通知如下：一、招新时间：2025年11月5日至6日；二、招新地点：学校中心广场...</p>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-gray-500 text-sm">2025-10-22</span>
+                <span class="mt-1 px-2 py-0.5 bg-purple-100 text-purple-600 text-xs rounded-full">社团公告</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 公告4 -->
+        <a href="notice-detail.html?id=academic-forum" class="block notice-item">
+          <div class="p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-medium text-lg mb-2">关于举办"人工智能与未来发展"学术论坛的通知</h3>
+                <p class="text-gray-600 line-clamp-2 md:line-clamp-1">为促进学术交流，开拓师生视野，学校将举办"人工智能与未来发展"学术论坛。现将有关事项通知如下：一、论坛时间：2025年11月8日9:00-16:00；二、论坛地点：学术交流中心...</p>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-gray-500 text-sm">2025-10-20</span>
+                <span class="mt-1 px-2 py-0.5 bg-amber-100 text-amber-600 text-xs rounded-full">学术通知</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 公告5 -->
+        <a href="notice-detail.html?id=final-exam" class="block notice-item">
+          <div class="p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-medium text-lg mb-2">2025-2026学年第一学期期末考试安排通知</h3>
+                <p class="text-gray-600 line-clamp-2 md:line-clamp-1">现将2025-2026学年第一学期期末考试安排有关事项通知如下：一、考试时间：2026年1月4日至1月13日；二、考生须知：请携带学生证、身份证参加考试，遵守考场纪律...</p>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-gray-500 text-sm">2025-10-18</span>
+                <span class="mt-1 px-2 py-0.5 bg-red-100 text-red-600 text-xs rounded-full">考试信息</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 分页 -->
+      <div class="p-6 border-t border-gray-100">
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-gray-500">显示 1-6 条，共 28 条公告</p>
+          <div class="flex items-center space-x-1">
+            <button class="w-9 h-9 flex items-center justify-center rounded border border-gray-300 text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+              <i class="fa fa-angle-left"></i>
+            </button>
+            <button class="w-9 h-9 flex items-center justify-center rounded bg-blue-600 text-white">1</button>
+            <button class="w-9 h-9 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50">2</button>
+            <button class="w-9 h-9 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50">3</button>
+            <button class="w-9 h-9 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50">4</button>
+            <button class="w-9 h-9 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50">5</button>
+            <button class="w-9 h-9 flex items-center justify-center rounded border border-gray-300 text-gray-700 hover:bg-gray-50">
+              <i class="fa fa-angle-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      © 2025 校园活动报告板 版权所有 | 主办单位：校团委 学生会
+    </div>
+  </footer>
+</body>
+</html>
+    

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活动分类 - 校园活动平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <style>
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
+    @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .active-tab { border-color: #3b82f6 !important; color: #3b82f6 !important; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="校园活动平台Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动平台</h1>
+      </a>
+      <div class="w-full md:w-1/2 relative">
+        <input type="text" placeholder="搜索活动、讲座、社团..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full border-2 border-white shadow">
+            <span class="hidden md:inline text-sm font-medium">李同学（计算机学院）</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-cog mr-2"></i>设置
+            </a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-sign-out mr-2"></i>退出登录
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="index.html" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回首页
+      </a>
+      <h2 class="text-xl font-bold">活动分类</h2>
+    </div>
+
+    <!-- 分类统计 -->
+    <div class="bg-white rounded-xl shadow-sm p-5 mb-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="text-center p-4 rounded-lg bg-blue-50">
+          <div class="text-2xl font-bold text-blue-600 mb-1" id="academic-count">28</div>
+          <div class="text-sm text-gray-600">学术讲座</div>
+        </div>
+        <div class="text-center p-4 rounded-lg bg-green-50">
+          <div class="text-2xl font-bold text-green-600 mb-1" id="sports-count">15</div>
+          <div class="text-sm text-gray-600">体育赛事</div>
+        </div>
+        <div class="text-center p-4 rounded-lg bg-purple-50">
+          <div class="text-2xl font-bold text-purple-600 mb-1" id="cultural-count">22</div>
+          <div class="text-sm text-gray-600">文艺活动</div>
+        </div>
+        <div class="text-center p-4 rounded-lg bg-amber-50">
+          <div class="text-2xl font-bold text-amber-600 mb-1" id="competition-count">18</div>
+          <div class="text-sm text-gray-600">竞赛活动</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分类标签 -->
+    <div class="flex overflow-x-auto pb-2 mb-6 gap-2 hide-scrollbar">
+      <button class="whitespace-nowrap px-5 py-2.5 rounded-full border-2 text-gray-700 active-tab category-tab" data-category="all">
+        全部活动
+      </button>
+      <button class="whitespace-nowrap px-5 py-2.5 rounded-full border-2 border-gray-200 text-gray-700 hover:border-gray-300 category-tab" data-category="academic">
+        学术讲座 <span class="ml-1 text-xs bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-full">28</span>
+      </button>
+      <button class="whitespace-nowrap px-5 py-2.5 rounded-full border-2 border-gray-200 text-gray-700 hover:border-gray-300 category-tab" data-category="sports">
+        体育赛事 <span class="ml-1 text-xs bg-green-100 text-green-800 px-1.5 py-0.5 rounded-full">15</span>
+      </button>
+      <button class="whitespace-nowrap px-5 py-2.5 rounded-full border-2 border-gray-200 text-gray-700 hover:border-gray-300 category-tab" data-category="cultural">
+        文艺活动 <span class="ml-1 text-xs bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-full">22</span>
+      </button>
+      <button class="whitespace-nowrap px-5 py-2.5 rounded-full border-2 border-gray-200 text-gray-700 hover:border-gray-300 category-tab" data-category="competition">
+        竞赛活动 <span class="ml-1 text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">18</span>
+      </button>
+    </div>
+
+    <!-- 筛选和排序 -->
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div class="flex flex-wrap gap-2">
+        <span class="text-sm text-gray-500">筛选：</span>
+        <button class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">全部状态</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">未开始</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">进行中</button>
+        <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">已结束</button>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto">
+        <span class="text-sm text-gray-500">排序：</span>
+        <select class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option>最新发布</option>
+          <option>即将开始</option>
+          <option>热门程度</option>
+          <option>报名人数</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 活动列表 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="events-container">
+      <!-- 活动将通过JS动态加载 -->
+    </div>
+
+    <!-- 加载状态 -->
+    <div id="loading" class="py-12 text-center hidden">
+      <div class="inline-block animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+      <p class="text-gray-500">正在加载更多活动...</p>
+    </div>
+
+    <!-- 加载更多 -->
+    <div class="mt-8 text-center">
+      <button id="load-more" class="px-6 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors inline-flex items-center">
+        <i class="fa fa-refresh mr-2"></i> 加载更多活动
+      </button>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      © 2025 校园活动平台 版权所有 | 主办单位：校团委 学生会
+    </div>
+  </footer>
+
+  <script>
+    // 活动数据
+    const eventsData = {
+      academic: [
+        {
+          id: 'ai-lecture',
+          title: '人工智能前沿技术讲座',
+          image: 'https://picsum.photos/400/240?random=7',
+          date: '2025-10-28 14:30',
+          location: '学术报告厅A',
+          description: '邀请知名AI专家讲解大语言模型最新进展及应用，探讨AI在各行业的创新应用场景。',
+          attendees: 128,
+          views: 326,
+          status: 'blue'
+        },
+        {
+          id: 'quantum-computing',
+          title: '量子计算与未来科技',
+          image: 'https://picsum.photos/400/240?random=21',
+          date: '2025-11-02 10:00',
+          location: '科技楼报告厅',
+          description: '介绍量子计算的基本原理及其在密码学、材料科学等领域的革命性影响。',
+          attendees: 95,
+          views: 210,
+          status: 'blue'
+        },
+        {
+          id: 'sustainable-development',
+          title: '可持续发展与绿色技术',
+          image: 'https://picsum.photos/400/240?random=22',
+          date: '2025-11-05 15:00',
+          location: '环境学院会议室',
+          description: '探讨全球可持续发展目标及绿色技术创新在实现这些目标中的关键作用。',
+          attendees: 78,
+          views: 165,
+          status: 'blue'
+        },
+        {
+          id: 'digital-economy',
+          title: '数字经济与产业转型',
+          image: 'https://picsum.photos/400/240?random=23',
+          date: '2025-11-08 14:00',
+          location: '经管学院报告厅',
+          description: '分析数字经济发展趋势，探讨传统产业如何借助数字技术实现转型升级。',
+          attendees: 156,
+          views: 342,
+          status: 'blue'
+        },
+        {
+          id: 'brain-science',
+          title: '脑科学研究新进展',
+          image: 'https://picsum.photos/400/240?random=24',
+          date: '2025-11-10 16:00',
+          location: '医学院报告厅',
+          description: '介绍脑科学领域的最新研究成果，探讨脑机接口技术的发展前景与伦理问题。',
+          attendees: 89,
+          views: 198,
+          status: 'blue'
+        },
+        {
+          id: 'space-exploration',
+          title: '深空探测与人类未来',
+          image: 'https://picsum.photos/400/240?random=25',
+          date: '2025-11-12 10:00',
+          location: '物理学院报告厅',
+          description: '回顾人类深空探测历程，展望未来太空探索的方向与可能的突破性进展。',
+          attendees: 132,
+          views: 289,
+          status: 'blue'
+        }
+      ],
+      sports: [
+        {
+          id: 'basketball-final',
+          title: '校园篮球联赛决赛',
+          image: 'https://picsum.photos/400/240?random=4',
+          date: '2025-10-30 19:00',
+          location: '体育馆主馆',
+          description: '计算机学院VS管理学院，冠军争夺战，现场将有啦啦队表演和互动抽奖环节。',
+          attendees: 320,
+          views: 865,
+          status: 'red'
+        },
+        {
+          id: 'marathon',
+          title: '校园迷你马拉松',
+          image: 'https://picsum.photos/400/240?random=26',
+          date: '2025-11-01 08:00',
+          location: '学校田径场',
+          description: '5公里迷你马拉松，面向全校师生，分组别进行，完赛者将获得纪念奖牌。',
+          attendees: 450,
+          views: 980,
+          status: 'blue'
+        },
+        {
+          id: 'badminton-tournament',
+          title: '师生羽毛球锦标赛',
+          image: 'https://picsum.photos/400/240?random=27',
+          date: '2025-11-08 09:00',
+          location: '羽毛球馆',
+          description: '设有男单、女单、男双、女双和混双五个项目，欢迎师生报名参加。',
+          attendees: 189,
+          views: 345,
+          status: 'blue'
+        },
+        {
+          id: 'football-match',
+          title: '院系足球友谊赛',
+          image: 'https://picsum.photos/400/240?random=28',
+          date: '2025-11-15 14:00',
+          location: '足球场',
+          description: '文学院VS理工学院，增进院系交流，展现足球运动的魅力与团队精神。',
+          attendees: 156,
+          views: 278,
+          status: 'blue'
+        },
+        {
+          id: 'table-tennis',
+          title: '乒乓球挑战赛',
+          image: 'https://picsum.photos/400/240?random=29',
+          date: '2025-11-22 13:30',
+          location: '乒乓球馆',
+          description: '面向全校乒乓球爱好者的挑战赛，设置多个组别，高手云集，精彩对决。',
+          attendees: 124,
+          views: 210,
+          status: 'blue'
+        }
+      ],
+      cultural: [
+        {
+          id: 'music-festival',
+          title: '2025校园音乐节',
+          image: 'https://picsum.photos/400/240?random=8',
+          date: '2025-11-05 18:30',
+          location: '大学生活动中心',
+          description: '汇聚校园歌手和乐队，带来流行、摇滚、民谣等多种风格的音乐盛宴，不容错过。',
+          attendees: 520,
+          views: 1258,
+          status: 'blue'
+        },
+        {
+          id: 'drama-performance',
+          title: '经典话剧展演',
+          image: 'https://picsum.photos/400/240?random=30',
+          date: '2025-11-07 19:00',
+          location: '学校礼堂',
+          description: '学生话剧社精心排练的经典话剧《雷雨》，展现话剧艺术的独特魅力。',
+          attendees: 320,
+          views: 650,
+          status: 'blue'
+        },
+        {
+          id: 'calligraphy-exhibition',
+          title: '校园书法绘画展',
+          image: 'https://picsum.photos/400/240?random=31',
+          date: '2025-11-10 09:00',
+          location: '图书馆展厅',
+          description: '展示师生优秀书法绘画作品，弘扬中华优秀传统文化，促进艺术交流。',
+          attendees: 180,
+          views: 320,
+          status: 'blue'
+        },
+        {
+          id: 'photography-contest',
+          title: '校园风光摄影大赛',
+          image: 'https://picsum.photos/400/240?random=32',
+          date: '2025-11-15 10:00',
+          location: '艺术学院展厅',
+          description: '以校园风光为主题的摄影大赛作品展，评选优秀作品并颁奖。',
+          attendees: 210,
+          views: 450,
+          status: 'blue'
+        },
+        {
+          id: 'folk-custom',
+          title: '民俗文化体验日',
+          image: 'https://picsum.photos/400/240?random=33',
+          date: '2025-11-20 09:00',
+          location: '文化广场',
+          description: '体验传统民俗文化，包括剪纸、泥塑、传统戏曲等，感受中华文化魅力。',
+          attendees: 350,
+          views: 780,
+          status: 'blue'
+        }
+      ],
+      competition: [
+        {
+          id: 'startup-competition',
+          title: '校园创新创业大赛',
+          image: 'https://picsum.photos/400/240?random=9',
+          date: '2025-11-15 09:00',
+          location: '创新创业中心',
+          description: '展示你的创业想法，赢取创业基金和导师指导，还有机会获得投资意向。',
+          attendees: 86,
+          views: 425,
+          status: 'blue'
+        },
+        {
+          id: 'programming-contest',
+          title: '程序设计竞赛',
+          image: 'https://picsum.photos/400/240?random=34',
+          date: '2025-11-08 09:00',
+          location: '计算机中心',
+          description: '面向全校学生的程序设计竞赛，考察算法设计与编程能力，设有多个奖项。',
+          attendees: 156,
+          views: 320,
+          status: 'blue'
+        },
+        {
+          id: 'english-speech',
+          title: '英语演讲比赛',
+          image: 'https://picsum.photos/400/240?random=35',
+          date: '2025-11-12 14:00',
+          location: '外语学院报告厅',
+          description: '主题为"新时代的青年责任"的英语演讲比赛，提升学生英语表达能力。',
+          attendees: 78,
+          views: 156,
+          status: 'blue'
+        },
+        {
+          id: 'math-modeling',
+          title: '数学建模竞赛',
+          image: 'https://picsum.photos/400/240?random=36',
+          date: '2025-11-20 08:00',
+          location: '数学学院',
+          description: '团队合作解决实际问题，培养数学建模能力和创新思维，优秀作品推荐参加全国竞赛。',
+          attendees: 124,
+          views: 256,
+          status: 'blue'
+        },
+        {
+          id: 'robot-competition',
+          title: '机器人创意大赛',
+          image: 'https://picsum.photos/400/240?random=37',
+          date: '2025-11-25 09:00',
+          location: '工程训练中心',
+          description: '设计并制作具有特定功能的机器人，展示科技创新能力和工程实践能力。',
+          attendees: 65,
+          views: 189,
+          status: 'blue'
+        }
+      ]
+    };
+
+    // 初始化页面
+    document.addEventListener('DOMContentLoaded', function() {
+      // 默认显示所有活动
+      renderEvents('all');
+      
+      // 分类标签点击事件
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          // 更新活跃标签样式
+          document.querySelectorAll('.category-tab').forEach(t => {
+            t.classList.remove('active-tab');
+            t.classList.add('border-gray-200');
+          });
+          this.classList.add('active-tab');
+          this.classList.remove('border-gray-200');
+          
+          // 渲染对应分类的活动
+          const category = this.getAttribute('data-category');
+          renderEvents(category);
+        });
+      });
+      
+      // 加载更多按钮事件
+      document.getElementById('load-more').addEventListener('click', function() {
+        const activeCategory = document.querySelector('.category-tab.active-tab').getAttribute('data-category');
+        loadMoreEvents(activeCategory);
+      });
+    });
+
+    // 渲染活动列表
+    function renderEvents(category) {
+      const container = document.getElementById('events-container');
+      container.innerHTML = '';
+      
+      let eventsToRender = [];
+      
+      // 根据分类筛选活动
+      if (category === 'all') {
+        // 合并所有分类的活动
+        Object.values(eventsData).forEach(events => {
+          eventsToRender = [...eventsToRender, ...events];
+        });
+      } else if (eventsData[category]) {
+        eventsToRender = [...eventsData[category]];
+      }
+      
+      // 渲染活动
+      eventsToRender.forEach(event => {
+        container.appendChild(createEventCard(event));
+      });
+      
+      // 如果没有活动
+      if (eventsToRender.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-16 text-center">
+            <i class="fa fa-calendar-o text-4xl text-gray-300 mb-4"></i>
+            <p class="text-gray-500">该分类下暂无活动</p>
+          </div>
+        `;
+      }
+    }
+
+    // 创建活动卡片
+    function createEventCard(event) {
+      const statusClass = event.status === 'red' ? 'bg-red-500' : 'bg-blue-500';
+      const statusText = event.status === 'red' ? '进行中' : '未开始';
+      
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-xl shadow-sm overflow-hidden card-hover';
+      card.innerHTML = `
+        <div class="relative">
+          <img src="${event.image}" alt="${event.title}" class="w-full h-48 object-cover">
+          <div class="absolute top-3 left-3 px-2.5 py-1 ${statusClass} text-white text-xs rounded-full">${statusText}</div>
+          <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors favorite-btn">
+            <i class="fa fa-heart-o"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <a href="event-detail.html?id=${event.id}">
+            <h4 class="font-bold mb-2 line-clamp-1 hover:text-blue-600 transition-colors">${event.title}</h4>
+          </a>
+          <div class="flex items-center text-xs text-gray-500 mb-3">
+            <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> ${event.date}</span>
+            <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> ${event.location}</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4 line-clamp-2">${event.description}</p>
+          <div class="flex justify-between items-center">
+            <div class="flex items-center text-xs text-gray-500">
+              <span class="flex items-center mr-3"><i class="fa fa-user mr-1"></i> 已报名${event.attendees}人</span>
+              <span class="flex items-center"><i class="fa fa-eye mr-1"></i> ${event.views}次浏览</span>
+            </div>
+            <button class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors enroll-btn" data-id="${event.id}">
+              立即报名
+            </button>
+          </div>
+        </div>
+      `;
+      
+      // 收藏按钮事件
+      card.querySelector('.favorite-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('fa-heart-o')) {
+          icon.classList.remove('fa-heart-o');
+          icon.classList.add('fa-heart');
+          this.classList.add('text-red-500');
+          alert('收藏成功！活动已添加到您的收藏夹');
+        } else {
+          icon.classList.remove('fa-heart');
+          icon.classList.add('fa-heart-o');
+          this.classList.remove('text-red-500');
+          alert('已取消收藏');
+        }
+      });
+      
+      // 报名按钮事件
+      card.querySelector('.enroll-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const eventId = this.getAttribute('data-id');
+        const button = this;
+        
+        // 显示确认对话框
+        if (confirm('确定要报名吗？')) {
+          // 更改按钮状态
+          button.innerHTML = '<i class="fa fa-spinner fa-spin mr-1"></i> 处理中...';
+          button.disabled = true;
+          
+          // 模拟API请求延迟
+          setTimeout(() => {
+            button.innerHTML = '已报名';
+            button.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            button.classList.add('bg-green-600', 'hover:bg-green-700');
+            button.disabled = false;
+            
+            // 点击已报名按钮可以取消报名
+            button.onclick = function() {
+              if (confirm('确定要取消报名吗？')) {
+                button.innerHTML = '立即报名';
+                button.classList.remove('bg-green-600', 'hover:bg-green-700');
+                button.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                // 恢复原始点击事件
+                button.onclick = function() {
+                  if (confirm('确定要报名吗？')) {
+                    // 这里可以再次处理报名逻辑
+                  }
+                };
+              }
+            };
+            
+            alert('报名成功！您已成功报名该活动');
+          }, 1000);
+        }
+      });
+      
+      return card;
+    }
+
+    // 加载更多活动
+    function loadMoreEvents(category) {
+      const loadMoreBtn = document.getElementById('load-more');
+      const loadingIndicator = document.getElementById('loading');
+      const container = document.getElementById('events-container');
+      
+      // 显示加载状态
+      loadMoreBtn.classList.add('hidden');
+      loadingIndicator.classList.remove('hidden');
+      
+      // 模拟加载延迟
+      setTimeout(() => {
+        let moreEvents = [];
+        
+        // 根据分类生成更多活动
+        if (category === 'all' || category === 'academic') {
+          moreEvents = moreEvents.concat([
+            {
+              id: 'academic-' + Date.now() + '-1',
+              title: '数据科学与大数据分析',
+              image: 'https://picsum.photos/400/240?random=' + Math.random() * 100,
+              date: '2025-11-18 14:30',
+              location: '信息学院报告厅',
+              description: '探讨数据科学在各行业的应用，介绍大数据分析的核心技术与方法。',
+              attendees: Math.floor(Math.random() * 100) + 50,
+              views: Math.floor(Math.random() * 200) + 100,
+              status: 'blue'
+            },
+            {
+              id: 'academic-' + Date.now() + '-2',
+              title: '人工智能伦理与治理',
+              image: 'https://picsum.photos/400/240?random=' + Math.random() * 100,
+              date: '2025-11-22 15:00',
+              location: '哲学学院会议室',
+              description: '讨论人工智能发展带来的伦理挑战与治理问题，探索负责任的AI发展路径。',
+              attendees: Math.floor(Math.random() * 100) + 50,
+              views: Math.floor(Math.random() * 200) + 100,
+              status: 'blue'
+            }
+          ]);
+        }
+        
+        if (category === 'all' || category === 'sports') {
+          moreEvents = moreEvents.concat([
+            {
+              id: 'sports-' + Date.now() + '-1',
+              title: '校园排球赛',
+              image: 'https://picsum.photos/400/240?random=' + Math.random() * 100,
+              date: '2025-11-28 14:00',
+              location: '排球场',
+              description: '各院系代表队参加的排球比赛，展现团队协作精神和竞技风采。',
+              attendees: Math.floor(Math.random() * 200) + 100,
+              views: Math.floor(Math.random() * 400) + 200,
+              status: 'blue'
+            }
+          ]);
+        }
+        
+        if (category === 'all' || category === 'cultural') {
+          moreEvents = moreEvents.concat([
+            {
+              id: 'cultural-' + Date.now() + '-1',
+              title: '校园诗歌朗诵会',
+              image: 'https://picsum.photos/400/240?random=' + Math.random() * 100,
+              date: '2025-11-25 19:00',
+              location: '文学馆报告厅',
+              description: '以"青春与梦想"为主题的诗歌朗诵会，感受诗歌的魅力与语言的力量。',
+              attendees: Math.floor(Math.random() * 150) + 80,
+              views: Math.floor(Math.random() * 300) + 150,
+              status: 'blue'
+            },
+            {
+              id: 'cultural-' + Date.now() + '-2',
+              title: '民族舞蹈表演',
+              image: 'https://picsum.photos/400/240?random=' + Math.random() * 100,
+              date: '2025-12-01 19:30',
+              location: '学校礼堂',
+              description: '展示各民族特色舞蹈，促进民族文化交流，丰富校园文化生活。',
+              attendees: Math.floor(Math.random() * 200) + 100,
+              views: Math.floor(Math.random() * 400) + 200,
+              status: 'blue'
+            }
+          ]);
+        }
+        
+        if (category === 'all' || category === 'competition') {
+          moreEvents = moreEvents.concat([
+            {
+              id: 'competition-' + Date.now() + '-1',
+              title: '创新创业商业模式大赛',
+              image: 'https://picsum.photos/400/240?random=' + Math.random() * 100,
+              date: '2025-12-05 09:00',
+              location: '经管学院报告厅',
+              description: '围绕创新商业模式进行展示与答辩，培养学生的商业思维与创新能力。',
+              attendees: Math.floor(Math.random() * 80) + 30,
+              views: Math.floor(Math.random() * 150) + 70,
+              status: 'blue'
+            }
+          ]);
+        }
+        
+        // 添加更多活动到列表
+        moreEvents.forEach(event => {
+          container.appendChild(createEventCard(event));
+        });
+        
+        // 恢复按钮状态
+        loadingIndicator.classList.add('hidden');
+        loadMoreBtn.classList.remove('hidden');
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

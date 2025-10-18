@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园活动平台-首页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .nav-tab { border-bottom: 3px solid transparent; }
+    .nav-tab.active { border-bottom-color: #3b82f6; color: #3b82f6; font-weight: 600; }
+    .marquee-container { overflow: hidden; position: relative; }
+    .marquee-track { display: flex; animation: marquee 20s linear infinite; }
+    .marquee-item { min-width: 280px; margin-right: 16px; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .banner {
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .featured-event {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1200/400?random=50') center/cover no-repeat;
+    }
+    .campus-events-carousel {
+      position: relative;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      padding: 2rem 0;
+      text-align: center;
+      background-color: #f8fafc;
+    }
+    .carousel-slide:nth-child(1) { background-color: #f0f9ff; }
+    .carousel-slide:nth-child(2) { background-color: #fef3c7; }
+    .carousel-slide:nth-child(3) { background-color: #ecfdf5; }
+    .carousel-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    .carousel-prev { left: 1rem; }
+    .carousel-next { right: 1rem; }
+    .carousel-indicators {
+      position: absolute;
+      bottom: 1rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .carousel-dot.active { background-color: #3b82f6; }
+    /* 搜索提示样式 */
+    .search-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0,0,0,0.8);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .search-toast.show { opacity: 1; }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 顶部横幅 -->
+  <section class="banner">
+    <div class="container mx-auto px-4">
+      <h1 class="text-3xl font-bold mb-2">探索校园精彩，共创美好时光</h1>
+      <p class="text-lg">发现丰富活动，加入有趣社团，让校园生活更精彩</p>
+    </div>
+  </section>
+
+  <!-- 导航栏（含通用搜索） -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动平台</h1>
+      </a>
+      <!-- 通用搜索栏 -->
+      <div class="w-full md:w-1/2 relative">
+        <input 
+          type="text" 
+          class="global-search w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="搜索活动、讲座、社团..."
+        >
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+        <!-- 搜索按钮 -->
+        <button class="search-btn absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600 px-2 py-1">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button id="user-menu-button" class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full">
+            <span class="hidden md:inline text-sm font-medium">李同学</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div id="user-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="all-clubs.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-users mr-2"></i>我的社团
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">设置</a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">退出登录</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 二级导航 -->
+    <div class="bg-white border-t border-gray-100">
+      <div class="container mx-auto px-4">
+        <nav class="flex overflow-x-auto">
+          <a href="index.html" class="nav-tab active px-5 py-3 text-gray-700 font-medium whitespace-nowrap">首页</a>
+          <a href="event-category.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">活动分类</a>
+          <a href="all-clubs.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">社团组织</a>
+          <a href="notice-list.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">校园公告</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <!-- 校园重大事件轮播图 -->
+    <section class="campus-events-carousel">
+      <div class="carousel-inner">
+        <!-- 轮播内容1 -->
+        <div class="carousel-slide">
+          <div class="container mx-auto px-4">
+            <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full mb-3">校园通知</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">第15届校园文化节即将开幕</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto">10月25日-11月10日，涵盖文艺汇演、科技展览、体育竞技等20余项活动，欢迎全校师生参与</p>
+          </div>
+        </div>
+        <!-- 轮播内容2 -->
+        <div class="carousel-slide">
+          <div class="container mx-auto px-4">
+            <span class="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-sm rounded-full mb-3">重要提醒</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">2025届毕业生就业双选会</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto">11月18日将在体育馆举办，已有120家企业报名参会，涵盖IT、教育、金融等多个领域</p>
+          </div>
+        </div>
+        <!-- 轮播内容3 -->
+        <div class="carousel-slide">
+          <div class="container mx-auto px-4">
+            <span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full mb-3">荣誉喜讯</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">我校学子获全国大学生竞赛金奖</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto">计算机学院团队在全国大学生人工智能竞赛中斩获金奖，为学校赢得荣誉</p>
+          </div>
+        </div>
+      </div>
+      <!-- 轮播控制按钮 -->
+      <div class="carousel-control carousel-prev">
+        <i class="fa fa-angle-left text-gray-600 text-xl"></i>
+      </div>
+      <div class="carousel-control carousel-next">
+        <i class="fa fa-angle-right text-gray-600 text-xl"></i>
+      </div>
+      <!-- 轮播指示器 -->
+      <div class="carousel-indicators">
+        <span class="carousel-dot active" data-index="0"></span>
+        <span class="carousel-dot" data-index="1"></span>
+        <span class="carousel-dot" data-index="2"></span>
+      </div>
+    </section>
+
+    <!-- 热门赛事单独展示 -->
+    <section class="mb-12 featured-event rounded-xl overflow-hidden text-white">
+      <div class="p-6 md:p-10">
+        <div class="inline-block px-3 py-1 bg-red-500 text-white text-sm rounded-full mb-4">热门赛事</div>
+        <h2 class="text-2xl md:text-3xl font-bold mb-3">校园篮球联赛决赛</h2>
+        <p class="mb-6 max-w-2xl">巅峰对决！计算机学院VS体育学院，谁将问鼎年度冠军？现场观赛可参与抽奖，赢取球星签名篮球！</p>
+        <div class="flex flex-wrap gap-6 mb-6">
+          <div class="flex items-center">
+            <i class="fa fa-calendar text-xl mr-2"></i>
+            <div>
+              <div class="text-xs opacity-80">比赛时间</div>
+              <div>2025-10-30 19:00</div>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <i class="fa fa-map-marker text-xl mr-2"></i>
+            <div>
+              <div class="text-xs opacity-80">比赛地点</div>
+              <div>体育馆主馆</div>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <i class="fa fa-user text-xl mr-2"></i>
+            <div>
+              <div class="text-xs opacity-80">已报名</div>
+              <div>865人</div>
+            </div>
+          </div>
+        </div>
+        <a href="event-detail.html?id=basketball-final" class="inline-flex items-center bg-white text-blue-600 px-5 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors">
+          立即报名 <i class="fa fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- 滚动播放的即将开始活动 -->
+    <section class="mb-12">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-bold flex items-center">
+          <i class="fa fa-clock-o text-blue-500 mr-2"></i> 即将开始的活动
+        </h2>
+        <a href="event-category.html" class="text-blue-600 hover:text-blue-800 text-sm">查看全部</a>
+      </div>
+      <div class="marquee-container">
+        <div class="marquee-track">
+          <!-- 活动1 - AI讲座 -->
+          <div class="marquee-item bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/400/250?random=10" alt="AI讲座" class="w-full h-40 object-cover">
+              <div class="absolute top-3 left-3 px-2 py-1 bg-blue-500 text-white text-xs rounded">即将开始</div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold mb-2">人工智能前沿技术讲座</h4>
+              <div class="flex items-center text-xs text-gray-500 mb-3">
+                <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月28日</span>
+                <span><i class="fa fa-map-marker mr-1"></i> 学术报告厅</span>
+              </div>
+              <a href="event-detail.html?id=ai-lecture" class="text-blue-600 text-sm">查看详情</a>
+            </div>
+          </div>
+          <!-- 活动2 - 音乐节 -->
+          <div class="marquee-item bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/400/250?random=11" alt="音乐节" class="w-full h-40 object-cover">
+              <div class="absolute top-3 left-3 px-2 py-1 bg-purple-500 text-white text-xs rounded">即将开始</div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold mb-2">2025校园音乐节</h4>
+              <div class="flex items-center text-xs text-gray-500 mb-3">
+                <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月5日</span>
+                <span><i class="fa fa-map-marker mr-1"></i> 活动中心</span>
+              </div>
+              <a href="event-detail.html?id=music-festival" class="text-purple-600 text-sm">查看详情</a>
+            </div>
+          </div>
+          <!-- 活动3 - 志愿者 -->
+          <div class="marquee-item bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/400/250?random=12" alt="志愿者" class="w-full h-40 object-cover">
+              <div class="absolute top-3 left-3 px-2 py-1 bg-green-500 text-white text-xs rounded">即将开始</div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold mb-2">社区敬老志愿者招募</h4>
+              <div class="flex items-center text-xs text-gray-500 mb-3">
+                <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月2日</span>
+                <span><i class="fa fa-map-marker mr-1"></i> 阳光社区</span>
+              </div>
+              <a href="event-detail.html?id=volunteer" class="text-green-600 text-sm">查看详情</a>
+            </div>
+          </div>
+          <!-- 活动4 - 创业大赛 -->
+          <div class="marquee-item bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/400/250?random=13" alt="创业大赛" class="w-full h-40 object-cover">
+              <div class="absolute top-3 left-3 px-2 py-1 bg-yellow-500 text-white text-xs rounded">即将开始</div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold mb-2">大学生创新创业大赛</h4>
+              <div class="flex items-center text-xs text-gray-500 mb-3">
+                <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月15日</span>
+                <span><i class="fa fa-map-marker mr-1"></i> 创业孵化中心</span>
+              </div>
+              <a href="event-detail.html?id=innovation" class="text-yellow-600 text-sm">查看详情</a>
+            </div>
+          </div>
+          <!-- 重复活动用于无缝滚动（保持ID一致） -->
+          <div class="marquee-item bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/400/250?random=10" alt="AI讲座" class="w-full h-40 object-cover">
+              <div class="absolute top-3 left-3 px-2 py-1 bg-blue-500 text-white text-xs rounded">即将开始</div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold mb-2">人工智能前沿技术讲座</h4>
+              <div class="flex items-center text-xs text-gray-500 mb-3">
+                <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 10月28日</span>
+                <span><i class="fa fa-map-marker mr-1"></i> 学术报告厅</span>
+              </div>
+              <a href="event-detail.html?id=ai-lecture" class="text-blue-600 text-sm">查看详情</a>
+            </div>
+          </div>
+          <div class="marquee-item bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+            <div class="relative">
+              <img src="https://picsum.photos/400/250?random=11" alt="音乐节" class="w-full h-40 object-cover">
+              <div class="absolute top-3 left-3 px-2 py-1 bg-purple-500 text-white text-xs rounded">即将开始</div>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold mb-2">2025校园音乐节</h4>
+              <div class="flex items-center text-xs text-gray-500 mb-3">
+                <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月5日</span>
+                <span><i class="fa fa-map-marker mr-1"></i> 活动中心</span>
+              </div>
+              <a href="event-detail.html?id=music-festival" class="text-purple-600 text-sm">查看详情</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更多活动 -->
+    <section class="mb-12">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-bold flex items-center">
+          <i class="fa fa-th-list text-blue-500 mr-2"></i> 更多精彩活动
+        </h2>
+        <a href="event-category.html" class="text-blue-600 hover:text-blue-800 text-sm">查看分类</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 活动1 - 书法展览 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=20" alt="书法展览" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">校园书法绘画展览</h4>
+            <div class="flex items-center text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月10日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 图书馆展厅</span>
+            </div>
+            <a href="event-detail.html?id=calligraphy" class="text-blue-600 text-sm">查看详情</a>
+          </div>
+        </div>
+        <!-- 活动2 - 英语角 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=21" alt="英语角" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">周末英语角交流会</h4>
+            <div class="flex items-center text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 每周六 15:00</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 外语楼咖啡厅</span>
+            </div>
+            <a href="event-detail.html?id=english-corner" class="text-blue-600 text-sm">查看详情</a>
+          </div>
+        </div>
+        <!-- 活动3 - 就业讲座 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+          <img src="https://picsum.photos/400/250?random=22" alt="就业讲座" class="w-full h-40 object-cover">
+          <div class="p-4">
+            <h4 class="font-bold mb-2">名企就业指导讲座</h4>
+            <div class="flex items-center text-xs text-gray-500 mb-3">
+              <span class="mr-3"><i class="fa fa-calendar mr-1"></i> 11月8日</span>
+              <span><i class="fa fa-map-marker mr-1"></i> 就业指导中心</span>
+            </div>
+            <a href="event-detail.html?id=career-talk" class="text-blue-600 text-sm">查看详情</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 热门社团 -->
+    <section class="mb-12">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-bold flex items-center">
+          <i class="fa fa-users text-blue-500 mr-2"></i> 热门社团
+        </h2>
+        <a href="all-clubs.html" class="text-blue-600 hover:text-blue-800 text-sm">查看全部</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 社团1 - 机器人社团 -->
+        <div class="bg-white rounded-xl shadow-sm p-4 card-hover">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/80/80?random=30" alt="机器人社团" class="w-14 h-14 rounded-full">
+            <div>
+              <h4 class="font-bold mb-1">机器人社团</h4>
+              <div class="text-xs text-gray-500 mb-2"><i class="fa fa-user mr-1"></i> 235名成员</div>
+              <div class="flex items-center">
+                <button class="follow-btn text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700" data-club="robot">
+                  <i class="fa fa-plus mr-1"></i> 关注
+                </button>
+                <a href="club-detail.html?id=robot-club" class="text-xs text-blue-600 ml-2 hover:underline">详情</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 社团2 - 摄影协会 -->
+        <div class="bg-white rounded-xl shadow-sm p-4 card-hover">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/80/80?random=31" alt="摄影协会" class="w-14 h-14 rounded-full">
+            <div>
+              <h4 class="font-bold mb-1">摄影协会</h4>
+              <div class="text-xs text-gray-500 mb-2"><i class="fa fa-user mr-1"></i> 156名成员</div>
+              <div class="flex items-center">
+                <button class="follow-btn text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700" data-club="photo">
+                  <i class="fa fa-plus mr-1"></i> 关注
+                </button>
+                <a href="club-detail.html?id=photo-club" class="text-xs text-blue-600 ml-2 hover:underline">详情</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 社团3 - 辩论社 -->
+        <div class="bg-white rounded-xl shadow-sm p-4 card-hover">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/80/80?random=32" alt="辩论社" class="w-14 h-14 rounded-full">
+            <div>
+              <h4 class="font-bold mb-1">辩论社</h4>
+              <div class="text-xs text-gray-500 mb-2"><i class="fa fa-user mr-1"></i> 98名成员</div>
+              <div class="flex items-center">
+                <button class="follow-btn text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700" data-club="debate">
+                  <i class="fa fa-plus mr-1"></i> 关注
+                </button>
+                <a href="club-detail.html?id=debate-club" class="text-xs text-blue-600 ml-2 hover:underline">详情</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 社团4 - 环保协会 -->
+        <div class="bg-white rounded-xl shadow-sm p-4 card-hover">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/80/80?random=33" alt="环保协会" class="w-14 h-14 rounded-full">
+            <div>
+              <h4 class="font-bold mb-1">环保协会</h4>
+              <div class="text-xs text-gray-500 mb-2"><i class="fa fa-user mr-1"></i> 142名成员</div>
+              <div class="flex items-center">
+                <button class="follow-btn text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700" data-club="env">
+                  <i class="fa fa-plus mr-1"></i> 关注
+                </button>
+                <a href="club-detail.html?id=env-club" class="text-xs text-blue-600 ml-2 hover:underline">详情</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 社团5 - 创业协会 -->
+        <div class="bg-white rounded-xl shadow-sm p-4 card-hover">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/80/80?random=34" alt="创业协会" class="w-14 h-14 rounded-full">
+            <div>
+              <h4 class="font-bold mb-1">创业协会</h4>
+              <div class="text-xs text-gray-500 mb-2"><i class="fa fa-user mr-1"></i> 112名成员</div>
+              <div class="flex items-center">
+                <button class="follow-btn text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700" data-club="startup">
+                  <i class="fa fa-plus mr-1"></i> 关注
+                </button>
+                <a href="club-detail.html?id=startup-club" class="text-xs text-blue-600 ml-2 hover:underline">详情</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 社团6 - 篮球社 -->
+        <div class="bg-white rounded-xl shadow-sm p-4 card-hover">
+          <div class="flex items-start gap-3">
+            <img src="https://picsum.photos/80/80?random=35" alt="篮球社" class="w-14 h-14 rounded-full">
+            <div>
+              <h4 class="font-bold mb-1">篮球社</h4>
+              <div class="text-xs text-gray-500 mb-2"><i class="fa fa-user mr-1"></i> 205名成员</div>
+              <div class="flex items-center">
+                <button class="follow-btn text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700" data-club="basketball">
+                  <i class="fa fa-plus mr-1"></i> 关注
+                </button>
+                <a href="club-detail.html?id=basketball-club" class="text-xs text-blue-600 ml-2 hover:underline">详情</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部反馈与订阅栏 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-lg font-bold mb-3">活动反馈</h3>
+          <textarea 
+            id="feedback-text"
+            class="w-full p-2 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            rows="3"
+            placeholder="请输入您的建议或反馈..."
+          ></textarea>
+          <button id="feedback-btn" class="mt-3 px-4 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700">提交反馈</button>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-3">立即订阅</h3>
+          <input 
+            id="subscribe-email"
+            type="email" 
+            class="w-full p-2 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
+            placeholder="请输入您的邮箱"
+          >
+          <button id="subscribe-btn" class="px-4 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700">订阅活动通知</button>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-3">联系我们</h3>
+          <div class="text-sm space-y-2">
+            <p><i class="fa fa-phone mr-2"></i> 010-12345678</p>
+            <p><i class="fa fa-envelope mr-2"></i> contact@school-event.com</p>
+            <p><i class="fa fa-map-marker mr-2"></i> 校园活动中心301室</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 text-center text-sm text-gray-400">
+        © 2025 校园活动平台 版权所有 | 主办单位: 校团委 学生会
+      </div>
+    </div>
+  </footer>
+
+  <!-- 搜索提示组件 -->
+  <div class="search-toast" id="search-toast"></div>
+
+  <script>
+    // 修复搜索功能 - 支持任意页面搜索
+    function handleSearch() {
+      const searchInput = document.querySelector('.global-search');
+      const keyword = searchInput.value.trim();
+      
+      if (keyword) {
+        // 显示搜索提示
+        const toast = document.getElementById('search-toast');
+        toast.textContent = `正在搜索: ${keyword}`;
+        toast.classList.add('show');
+        
+        // 1秒后跳转到搜索结果页（模拟搜索过程）
+        setTimeout(() => {
+          window.location.href = `search-results.html?keyword=${encodeURIComponent(keyword)}`;
+        }, 1000);
+      }
+    }
+
+    // 绑定搜索事件（回车键）
+    document.querySelector('.global-search').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        handleSearch();
+      }
+    });
+
+    // 绑定搜索按钮点击事件
+    document.querySelector('.search-btn').addEventListener('click', handleSearch);
+
+    // 自动隐藏提示框
+    setTimeout(() => {
+      document.getElementById('search-toast').classList.remove('show');
+    }, 3000);
+
+    // 社团关注功能
+    document.querySelectorAll('.follow-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const isFollowing = this.innerHTML.includes('已关注');
+        if (isFollowing) {
+          this.innerHTML = '<i class="fa fa-plus mr-1"></i> 关注';
+          this.classList.remove('bg-gray-200', 'text-gray-700');
+          this.classList.add('bg-blue-600', 'text-white');
+        } else {
+          this.innerHTML = '<i class="fa fa-check mr-1"></i> 已关注';
+          this.classList.remove('bg-blue-600', 'text-white');
+          this.classList.add('bg-gray-200', 'text-gray-700');
+        }
+      });
+    });
+
+    // 用户菜单
+    document.getElementById('user-menu-button').addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.toggle('hidden');
+    });
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('user-dropdown');
+      const btn = document.getElementById('user-menu-button');
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // 校园重大事件轮播功能
+    const carousel = document.querySelector('.campus-events-carousel');
+    const carouselInner = carousel.querySelector('.carousel-inner');
+    const slides = carousel.querySelectorAll('.carousel-slide');
+    const dots = carousel.querySelectorAll('.carousel-dot');
+    const prevBtn = carousel.querySelector('.carousel-prev');
+    const nextBtn = carousel.querySelector('.carousel-next');
+    let currentIndex = 0;
+    const slideCount = slides.length;
+
+    function goToSlide(index) {
+      currentIndex = index;
+      carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slideCount;
+      goToSlide(currentIndex);
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+      goToSlide(currentIndex);
+    }
+
+    let autoplay = setInterval(nextSlide, 5000);
+
+    nextBtn.addEventListener('click', () => {
+      clearInterval(autoplay);
+      nextSlide();
+      autoplay = setInterval(nextSlide, 5000);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      clearInterval(autoplay);
+      prevSlide();
+      autoplay = setInterval(nextSlide, 5000);
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(autoplay);
+        goToSlide(parseInt(dot.dataset.index));
+        autoplay = setInterval(nextSlide, 5000);
+      });
+    });
+
+    carousel.addEventListener('mouseenter', () => {
+      clearInterval(autoplay);
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+      autoplay = setInterval(nextSlide, 5000);
+    });
+
+    // 活动反馈提交功能
+    document.getElementById('feedback-btn').addEventListener('click', function() {
+      const feedbackText = document.getElementById('feedback-text').value.trim();
+      if (feedbackText) {
+        alert('感谢您的反馈！我们会认真听取您的建议。');
+        document.getElementById('feedback-text').value = '';
+      } else {
+        alert('请输入反馈内容后再提交');
+      }
+    });
+
+    // 订阅功能
+    document.getElementById('subscribe-btn').addEventListener('click', function() {
+      const email = document.getElementById('subscribe-email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      
+      if (email && emailRegex.test(email)) {
+        alert('订阅成功！您将收到最新的活动通知。');
+        document.getElementById('subscribe-email').value = '';
+      } else {
+        alert('请输入有效的邮箱地址');
+      }
+    });
+
+    // 为活动详情页添加必要的交互功能支持
+    function setupEventDetailPage() {
+      // 检查是否是活动详情页
+      if (window.location.pathname.includes('event-detail.html')) {
+        // 分享功能
+        const shareBtn = document.getElementById('share-btn');
+        if (shareBtn) {
+          shareBtn.addEventListener('click', function() {
+            const eventTitle = document.title;
+            if (navigator.share) {
+              navigator.share({
+                title: eventTitle,
+                text: '我发现了一个不错的校园活动，一起来看看吧！',
+                url: window.location.href
+              }).catch(err => {
+                console.log('分享失败:', err);
+                copyToClipboard(window.location.href);
+                alert('活动链接已复制到剪贴板，您可以分享给好友了');
+              });
+            } else {
+              copyToClipboard(window.location.href);
+              alert('活动链接已复制到剪贴板，您可以分享给好友了');
+            }
+          });
+        }
+
+        // 通知好友功能
+        const notifyBtn = document.getElementById('notify-btn');
+        if (notifyBtn) {
+          notifyBtn.addEventListener('click', function() {
+            alert('已向您的好友发送活动通知！');
+          });
+        }
+
+        // 评价提交功能
+        const commentForm = document.getElementById('comment-form');
+        if (commentForm) {
+          commentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const commentInput = document.getElementById('comment-content');
+            const content = commentInput.value.trim();
+            
+            if (content) {
+              // 模拟添加评论
+              const commentsContainer = document.querySelector('.comments-list');
+              const newComment = document.createElement('div');
+              newComment.className = 'bg-gray-50 p-4 rounded-lg mb-4';
+              newComment.innerHTML = `
+                <div class="flex items-center mb-2">
+                  <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="w-8 h-8 rounded-full mr-2">
+                  <span class="font-medium">${document.querySelector('#user-menu-button span').textContent}</span>
+                  <span class="text-xs text-gray-500 ml-auto">刚刚</span>
+                </div>
+                <p class="text-sm">${content}</p>
+              `;
+              
+              commentsContainer.prepend(newComment);
+              commentInput.value = '';
+              alert('评价提交成功！');
+            }
+          });
+        }
+
+        // 查看更多评价
+        const moreCommentsBtn = document.getElementById('more-comments');
+        if (moreCommentsBtn) {
+          moreCommentsBtn.addEventListener('click', function() {
+            // 模拟加载更多评价
+            this.innerHTML = '<i class="fa fa-spinner fa-spin mr-1"></i> 加载中...';
+            setTimeout(() => {
+              this.innerHTML = '收起评价';
+              this.id = 'less-comments';
+              alert('已加载全部评价');
+            }, 1000);
+          });
+        }
+      }
+    }
+
+    // 工具函数：复制到剪贴板
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).catch(err => {
+        console.error('无法复制文本: ', err);
+      });
+    }
+
+    // 页面加载完成后初始化详情页功能
+    window.addEventListener('load', setupEventDetailPage);
+  </script>
+</body>
+</html>

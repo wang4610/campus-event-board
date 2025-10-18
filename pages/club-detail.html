@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社团详情 - 校园活动报告板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="校园活动平台Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动报告板</h1>
+      </a>
+      <div class="w-full md:w-1/2 relative">
+        <input type="text" placeholder="搜索活动、讲座、社团..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full border-2 border-white shadow">
+            <span class="hidden md:inline text-sm font-medium">李同学（计算机学院）</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-cog mr-2"></i>设置
+            </a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="index.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-sign-out mr-2"></i>退出登录
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="club-list.html" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回社团列表
+      </a>
+      <h2 class="text-xl font-bold">社团详情</h2>
+    </div>
+
+    <!-- 社团头部信息 -->
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-6">
+      <div class="relative h-48 md:h-64">
+        <img id="club-banner" src="https://picsum.photos/1200/300?random=30" alt="社团封面" class="w-full h-full object-cover">
+        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+          <div class="flex flex-col md:flex-row items-start md:items-end justify-between">
+            <div class="flex items-center">
+              <img id="club-logo" src="https://picsum.photos/100/100?random=31" alt="社团Logo" class="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-white shadow-md">
+              <div class="ml-4 text-white">
+                <h3 id="club-name" class="text-xl md:text-2xl font-bold">校篮球社</h3>
+                <p id="club-category" class="text-sm md:text-base opacity-90">文化体育 · 成立于2005年</p>
+              </div>
+            </div>
+            <button id="follow-btn" class="mt-4 md:mt-0 px-6 py-2.5 bg-white text-blue-600 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center">
+              <i class="fa fa-plus-circle mr-2"></i> 关注社团
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 左侧社团详情 -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- 社团介绍 -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="text-lg font-semibold mb-4 flex items-center">
+            <i class="fa fa-info-circle text-blue-600 mr-2"></i> 社团介绍
+          </h3>
+          <div id="club-description" class="text-gray-600 leading-relaxed">
+            校篮球社成立于2005年，是校内最具影响力的体育类社团之一，现有成员128人，涵盖各个学院的篮球爱好者。<br><br>
+            我们的宗旨是：以球会友，强健体魄，培养团队精神。社团定期组织训练、友谊赛和校内联赛，每年举办一次"校园杯"篮球锦标赛，已成为学校的品牌体育活动。<br><br>
+            社团曾多次参加省级大学生篮球比赛并获得优异成绩，培养了多名校园篮球明星。无论你是有经验的球员还是零基础的爱好者，只要热爱篮球，都欢迎加入我们！
+          </div>
+          
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+            <div class="bg-gray-50 p-3 rounded-lg text-center">
+              <p class="text-2xl font-bold text-blue-600" id="member-count">128</p>
+              <p class="text-sm text-gray-500">社团成员</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg text-center">
+              <p class="text-2xl font-bold text-blue-600" id="event-count">32</p>
+              <p class="text-sm text-gray-500">年均活动</p>
+              </div>
+            <div class="bg-gray-50 p-3 rounded-lg text-center">
+              <p class="text-2xl font-bold text-blue-600" id="award-count">15</p>
+              <p class="text-sm text-gray-500">获奖次数</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg text-center">
+              <p class="text-2xl font-bold text-blue-600" id="year-count">20</p>
+              <p class="text-sm text-gray-500">成立年限</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社团活动 -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-semibold flex items-center">
+              <i class="fa fa-calendar text-blue-600 mr-2"></i> 社团活动
+            </h3>
+            <a href="#" class="text-sm text-blue-600 hover:underline">查看全部</a>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- 活动1 -->
+            <div class="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+              <div class="flex flex-col md:flex-row gap-4">
+                <img src="https://picsum.photos/200/140?random=41" alt="篮球训练" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                <div class="flex-1">
+                  <a href="event-detail.html?id=basketball-training" class="hover:text-blue-600 transition-colors">
+                    <h4 class="font-medium">日常篮球训练</h4>
+                  </a>
+                  <div class="flex items-center text-xs text-gray-500 mt-1">
+                    <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 每周一、三、五 18:30-20:30</span>
+                    <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 校内篮球场</span>
+                  </div>
+                  <p class="text-sm text-gray-600 mt-2 line-clamp-2">针对社员的常规训练，包括基础技巧、战术配合和体能训练，由校队队员担任教练。</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 活动2 -->
+            <div class="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+              <div class="flex flex-col md:flex-row gap-4">
+                <img src="https://picsum.photos/200/140?random=42" alt="篮球联赛" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                <div class="flex-1">
+                  <a href="event-detail.html?id=basketball-league" class="hover:text-blue-600 transition-colors">
+                    <h4 class="font-medium">第20届"校园杯"篮球联赛</h4>
+                  </a>
+                  <div class="flex items-center text-xs text-gray-500 mt-1">
+                    <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-11-01 至 2025-12-15</span>
+                    <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 体育馆主馆</span>
+                  </div>
+                  <p class="text-sm text-gray-600 mt-2 line-clamp-2">年度校园篮球盛会，各学院组队参赛，冠军将代表学校参加省级比赛，现场有专业裁判和啦啦队表演。</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 活动3 -->
+            <div>
+              <div class="flex flex-col md:flex-row gap-4">
+                <img src="https://picsum.photos/200/140?random=43" alt="篮球友谊赛" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                <div class="flex-1">
+                  <a href="event-detail.html?id=basketball-friendship" class="hover:text-blue-600 transition-colors">
+                    <h4 class="font-medium">校际篮球友谊赛</h4>
+                  </a>
+                  <div class="flex items-center text-xs text-gray-500 mt-1">
+                    <span class="flex items-center mr-4"><i class="fa fa-calendar mr-1"></i> 2025-11-20 14:00-16:00</span>
+                    <span class="flex items-center"><i class="fa fa-map-marker mr-1"></i> 对方学校体育馆</span>
+                  </div>
+                  <p class="text-sm text-gray-600 mt-2 line-clamp-2">与邻校篮球社进行友谊交流赛，促进校际体育文化交流，赛后将举行联谊活动。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社团成员 -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-semibold flex items-center">
+              <i class="fa fa-users text-blue-600 mr-2"></i> 社团成员
+            </h3>
+            <a href="#" class="text-sm text-blue-600 hover:underline">查看全部成员</a>
+          </div>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <!-- 社团负责人 -->
+            <div class="text-center">
+              <div class="relative w-20 h-20 mx-auto">
+                <img src="https://picsum.photos/80/80?random=71" alt="社长头像" class="w-full h-full rounded-full object-cover border-2 border-blue-100">
+                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-blue-600 text-white rounded-full text-xs flex items-center justify-center">
+                  <i class="fa fa-star"></i>
+                </div>
+              </div>
+              <p class="font-medium text-sm mt-2">王同学</p>
+              <p class="text-xs text-blue-600">社长</p>
+            </div>
+            
+            <!-- 社团成员 -->
+            <div class="text-center">
+              <img src="https://picsum.photos/80/80?random=72" alt="成员头像" class="w-20 h-20 mx-auto rounded-full object-cover">
+              <p class="font-medium text-sm mt-2">李同学</p>
+              <p class="text-xs text-gray-500">副社长</p>
+            </div>
+            
+            <div class="text-center">
+              <img src="https://picsum.photos/80/80?random=73" alt="成员头像" class="w-20 h-20 mx-auto rounded-full object-cover">
+              <p class="font-medium text-sm mt-2">张同学</p>
+              <p class="text-xs text-gray-500">成员</p>
+            </div>
+            
+            <div class="text-center">
+              <img src="https://picsum.photos/80/80?random=74" alt="成员头像" class="w-20 h-20 mx-auto rounded-full object-cover">
+              <p class="font-medium text-sm mt-2">刘同学</p>
+              <p class="text-xs text-gray-500">成员</p>
+            </div>
+            
+            <div class="text-center">
+              <img src="https://picsum.photos/80/80?random=75" alt="成员头像" class="w-20 h-20 mx-auto rounded-full object-cover">
+              <p class="font-medium text-sm mt-2">陈同学</p>
+              <p class="text-xs text-gray-500">成员</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧边栏 -->
+      <div class="space-y-6">
+        <!-- 社团信息 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+          <h3 class="font-semibold mb-4">社团信息</h3>
+          
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                <i class="fa fa-user"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-gray-500">负责人</p>
+                <p class="text-gray-800">王同学（体育学院）</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                <i class="fa fa-phone"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-gray-500">联系电话</p>
+                <p class="text-gray-800">138****4567</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                <i class="fa fa-envelope"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-gray-500">电子邮箱</p>
+                <p class="text-gray-800">basketball@campus.edu</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                <i class="fa fa-clock-o"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-gray-500">活动时间</p>
+                <p class="text-gray-800">每周一、三、五 18:30-20:30</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                <i class="fa fa-map-marker"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-gray-500">活动地点</p>
+                <p class="text-gray-800">校内篮球场、体育馆</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-6 pt-6 border-t border-gray-100">
+            <h4 class="font-medium mb-3">加入方式</h4>
+            <p class="text-sm text-gray-600 mb-4">
+              每周一至周五12:00-14:00可到学生会办公室报名，或通过下方二维码加入招新群了解详情。
+            </p>
+            <div class="bg-gray-100 p-3 rounded-lg w-36 h-36 mx-auto flex items-center justify-center">
+              <img src="https://picsum.photos/120/120?random=90" alt="招新二维码" class="w-28 h-28">
+            </div>
+          </div>
+        </div>
+        
+        <!-- 相似社团 -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="font-semibold mb-4">相似社团</h3>
+          <div class="space-y-4">
+            <a href="club-detail.html?id=football" class="flex items-center gap-3 group">
+              <img src="https://picsum.photos/60/60?random=81" alt="足球社" class="w-12 h-12 rounded-full">
+              <div>
+                <p class="font-medium text-gray-800 group-hover:text-blue-600 transition-colors">校足球社</p>
+                <p class="text-xs text-gray-500">文化体育 · 96人</p>
+              </div>
+            </a>
+            <a href="club-detail.html?id=volleyball" class="flex items-center gap-3 group">
+              <img src="https://picsum.photos/60/60?random=82" alt="排球社" class="w-12 h-12 rounded-full">
+              <div>
+                <p class="font-medium text-gray-800 group-hover:text-blue-600 transition-colors">校排球社</p>
+                <p class="text-xs text-gray-500">文化体育 · 72人</p>
+              </div>
+            </a>
+            <a href="club-detail.html?id=badminton" class="flex items-center gap-3 group">
+              <img src="https://picsum.photos/60/60?random=83" alt="羽毛球社" class="w-12 h-12 rounded-full">
+              <div>
+                <p class="font-medium text-gray-800 group-hover:text-blue-600 transition-colors">校羽毛球社</p>
+                <p class="text-xs text-gray-500">文化体育 · 108人</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500">
+      © 2025 校园活动报告板 版权所有 | 主办单位：校团委 学生会
+    </div>
+  </footer>
+
+  <script>
+    // 获取URL参数中的社团ID
+    function getClubId() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('id') || 'basketball'; // 默认显示篮球社
+    }
+
+    // 社团数据
+    const clubsData = {
+      'basketball': {
+        name: '校篮球社',
+        banner: 'https://picsum.photos/1200/300?random=30',
+        logo: 'https://picsum.photos/100/100?random=31',
+        category: '文化体育 · 成立于2005年',
+        description: `校篮球社成立于2005年，是校内最具影响力的体育类社团之一，现有成员128人，涵盖各个学院的篮球爱好者。<br><br>
+                      我们的宗旨是：以球会友，强健体魄，培养团队精神。社团定期组织训练、友谊赛和校内联赛，每年举办一次"校园杯"篮球锦标赛，已成为学校的品牌体育活动。<br><br>
+                      社团曾多次参加省级大学生篮球比赛并获得优异成绩，培养了多名校园篮球明星。无论你是有经验的球员还是零基础的爱好者，只要热爱篮球，都欢迎加入我们！`,
+        memberCount: 128,
+        eventCount: 32,
+        awardCount: 15,
+        yearCount: 20
+      },
+      'music': {
+        name: '校园音乐社',
+        banner: 'https://picsum.photos/1200/300?random=32',
+        logo: 'https://picsum.photos/100/100?random=33',
+        category: '艺术爱好 · 成立于2008年',
+        description: `校园音乐社成立于2008年，是校内最受欢迎的文艺类社团之一，现有成员96人，涵盖声乐、器乐、作曲等多个方向。<br><br>
+                      我们致力于为音乐爱好者提供交流和展示的平台，定期组织音乐沙龙、演唱比赛和校园音乐会。每年举办的"校园歌手大赛"已成为学校最具影响力的文艺活动之一。<br><br>
+                      社团拥有专业的录音设备和排练场地，邀请专业音乐老师定期指导，培养了众多校园音乐人才，多次在校内外文艺比赛中获奖。`,
+        memberCount: 96,
+        eventCount: 24,
+        awardCount: 12,
+        yearCount: 17
+      },
+      'robot': {
+        name: '机器人创新社',
+        banner: 'https://picsum.photos/1200/300?random=34',
+        logo: 'https://picsum.photos/100/100?random=35',
+        category: '学术科技 · 成立于2010年',
+        description: `机器人创新社成立于2010年，是校内最具活力的科技类社团之一，现有成员85人，主要由计算机、自动化、电子等专业学生组成。<br><br>
+                      社团专注于机器人研发、编程与竞赛，拥有完善的硬件设备和专业的指导老师，定期开展技术培训和项目研发活动。<br><br>
+                      我们多次参加全国大学生机器人大赛、RoboCup等国内外赛事并获得优异成绩，培养了大批具有创新精神和实践能力的科技人才。`,
+        memberCount: 85,
+        eventCount: 48,
+        awardCount: 23,
+        yearCount: 15
+      }
+    };
+
+    // 根据社团ID加载对应的社团数据
+    function loadClubData(clubId) {
+      const club = clubsData[clubId];
+      if (!club) return;
+      
+      // 更新页面内容
+      document.getElementById('club-name').textContent = club.name;
+      document.getElementById('club-banner').src = club.banner;
+      document.getElementById('club-banner').alt = club.name;
+      document.getElementById('club-logo').src = club.logo;
+      document.getElementById('club-logo').alt = club.name;
+      document.getElementById('club-category').textContent = club.category;
+      document.getElementById('club-description').innerHTML = club.description;
+      document.getElementById('member-count').textContent = club.memberCount;
+      document.getElementById('event-count').textContent = club.eventCount;
+      document.getElementById('award-count').textContent = club.awardCount;
+      document.getElementById('year-count').textContent = club.yearCount;
+    }
+
+    // 页面加载时初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      const clubId = getClubId();
+      loadClubData(clubId);
+      
+      // 关注社团功能
+      const followBtn = document.getElementById('follow-btn');
+      followBtn.addEventListener('click', function() {
+        if (this.textContent.includes('关注社团')) {
+          this.innerHTML = '<i class="fa fa-check-circle mr-2"></i> 已关注';
+          this.classList.remove('bg-white', 'text-blue-600', 'hover:bg-gray-100');
+          this.classList.add('bg-blue-600', 'text-white', 'hover:bg-blue-700');
+          alert('关注成功！您将收到该社团的活动通知');
+        } else {
+          if (confirm('确定要取消关注该社团吗？')) {
+            this.innerHTML = '<i class="fa fa-plus-circle mr-2"></i> 关注社团';
+            this.classList.remove('bg-blue-600', 'text-white', 'hover:bg-blue-700');
+            this.classList.add('bg-white', 'text-blue-600', 'hover:bg-gray-100');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+    

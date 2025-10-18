@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活动详情 - 校园活动平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <style>
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .rating-star { color: #d1d5db; cursor: pointer; transition: color 0.2s; }
+    .rating-star.active { color: #f59e0b; }
+    .modal-backdrop { backdrop-filter: blur(3px); }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="校园活动平台Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动平台</h1>
+      </a>
+      <div class="w-full md:w-1/2 relative">
+        <input type="text" id="global-search" placeholder="搜索活动、讲座、社团..." class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button id="user-menu-button" class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full border-2 border-white shadow">
+            <span class="hidden md:inline text-sm font-medium">李同学（计算机学院）</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div id="user-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="my-collections.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-star-o mr-2"></i>我的收藏
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-cog mr-2"></i>设置
+            </a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-sign-out mr-2"></i>退出登录
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <div class="flex items-center mb-6">
+      <a href="javascript:history.back()" class="text-gray-500 hover:text-blue-600 mr-2">
+        <i class="fa fa-angle-left"></i> 返回
+      </a>
+      <h2 class="text-xl font-bold">活动详情</h2>
+    </div>
+
+    <!-- 活动详情卡片 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 左侧活动信息 -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- 活动主图和基本信息 -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div class="relative">
+            <img id="event-main-image" src="https://picsum.photos/800/400?random=10" alt="活动图片" class="w-full h-64 md:h-80 object-cover">
+            <div id="event-tag" class="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-sm rounded-full">学术讲座</div>
+            <button id="collect-btn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+              <i class="fa fa-heart-o"></i>
+            </button>
+          </div>
+          
+          <div class="p-6">
+            <h3 id="event-title" class="text-2xl font-bold mb-4">人工智能前沿技术讲座</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3 flex-shrink-0">
+                  <i class="fa fa-calendar"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">活动时间</p>
+                  <p id="event-time" class="text-gray-800">2025-10-28 14:30 - 16:30</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3 flex-shrink-0">
+                  <i class="fa fa-map-marker"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">活动地点</p>
+                  <p id="event-location" class="text-gray-800">学术报告厅A</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3 flex-shrink-0">
+                  <i class="fa fa-user"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">主讲人/主办方</p>
+                  <p id="event-speaker" class="text-gray-800">张教授（清华大学人工智能研究院）</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3 flex-shrink-0">
+                  <i class="fa fa-users"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">参与人数</p>
+                  <p id="event-participants" class="text-gray-800">已报名 128 人 / 限 200 人</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mb-6">
+              <h4 class="font-bold text-lg mb-3">活动介绍</h4>
+              <div id="event-description" class="text-gray-700 leading-relaxed">
+                <p class="mb-4">本次讲座将邀请清华大学人工智能研究院张教授，为大家带来人工智能前沿技术的精彩分享。</p>
+                <p class="mb-4">内容包括：</p>
+                <ul class="list-disc pl-5 mb-4 space-y-1">
+                  <li>大语言模型的最新进展与应用案例</li>
+                  <li>计算机视觉技术在各行业的创新应用</li>
+                  <li>AI驱动的自动化与智能化发展趋势</li>
+                  <li>人工智能伦理与规范发展</li>
+                </ul>
+                <p>讲座结束后将有互动问答环节，欢迎各位同学积极参与讨论。</p>
+              </div>
+            </div>
+            
+            <div>
+              <h4 class="font-bold text-lg mb-3">活动安排</h4>
+              <div id="event-schedule" class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center mb-3">
+                  <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-3 flex-shrink-0">
+                    <i class="fa fa-clock-o"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium">14:00 - 14:30</p>
+                    <p class="text-sm text-gray-600">签到入场</p>
+                  </div>
+                </div>
+                <div class="flex items-center mb-3">
+                  <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-3 flex-shrink-0">
+                    <i class="fa fa-clock-o"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium">14:30 - 15:45</p>
+                    <p class="text-sm text-gray-600">主题演讲</p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-3 flex-shrink-0">
+                    <i class="fa fa-clock-o"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium">15:45 - 16:30</p>
+                    <p class="text-sm text-gray-600">互动问答</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 评价区 -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="text-xl font-bold mb-6">活动评价</h3>
+          
+          <!-- 评价表单 -->
+          <div class="mb-8 pb-6 border-b border-gray-100">
+            <h4 class="font-bold mb-4">发表评价</h4>
+            <div class="mb-4">
+              <p class="text-sm mb-2">评分：</p>
+              <div class="flex" id="rating-stars">
+                <i class="fa fa-star rating-star text-xl mr-1" data-rating="1"></i>
+                <i class="fa fa-star rating-star text-xl mr-1" data-rating="2"></i>
+                <i class="fa fa-star rating-star text-xl mr-1" data-rating="3"></i>
+                <i class="fa fa-star rating-star text-xl mr-1" data-rating="4"></i>
+                <i class="fa fa-star rating-star text-xl" data-rating="5"></i>
+              </div>
+            </div>
+            <div class="mb-4">
+              <textarea id="review-content" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="分享你的活动体验..."></textarea>
+            </div>
+            <button id="submit-review" class="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              提交评价
+            </button>
+          </div>
+          
+          <!-- 评价列表 -->
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <h4 class="font-bold">评价列表 (12)</h4>
+              <select class="px-3 py-1 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option>最新评价</option>
+                <option>评分最高</option>
+                <option>评分最低</option>
+              </select>
+            </div>
+            
+            <div id="reviews-list" class="space-y-6">
+              <!-- 评价1 -->
+              <div class="pb-6 border-b border-gray-100">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center">
+                    <img src="https://picsum.photos/40/40?random=21" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                    <div>
+                      <p class="font-medium">王同学</p>
+                      <p class="text-xs text-gray-500">2025-10-20</p>
+                    </div>
+                  </div>
+                  <div class="text-yellow-500">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                  </div>
+                </div>
+                <p class="text-gray-700">内容非常精彩，张教授讲解深入浅出，让我对人工智能有了更深入的理解。问答环节也很有收获，推荐大家参加！</p>
+              </div>
+              
+              <!-- 评价2 -->
+              <div class="pb-6 border-b border-gray-100">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center">
+                    <img src="https://picsum.photos/40/40?random=22" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                    <div>
+                      <p class="font-medium">李同学</p>
+                      <p class="text-xs text-gray-500">2025-10-19</p>
+                    </div>
+                  </div>
+                  <div class="text-yellow-500">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-o"></i>
+                  </div>
+                </div>
+                <p class="text-gray-700">讲座内容很前沿，特别是关于大语言模型的应用案例分析非常到位。场地有点小，来晚了没座位，希望下次能安排更大的场地。</p>
+              </div>
+              
+              <!-- 评价3 -->
+              <div>
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center">
+                    <img src="https://picsum.photos/40/40?random=23" alt="用户头像" class="w-10 h-10 rounded-full mr-3">
+                    <div>
+                      <p class="font-medium">张同学</p>
+                      <p class="text-xs text-gray-500">2025-10-18</p>
+                    </div>
+                  </div>
+                  <div class="text-yellow-500">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-o"></i>
+                  </div>
+                </div>
+                <p class="text-gray-700">张教授的演讲很精彩，对AI伦理的讨论很有深度，让我从不同角度思考人工智能的发展。希望以后能多举办这类高质量的讲座。</p>
+              </div>
+            </div>
+            
+            <!-- 加载更多评价 -->
+            <div class="mt-6 text-center">
+              <button id="more-comments" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                查看更多评价
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 相关活动 -->
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="text-xl font-bold mb-6">相关活动</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 相关活动1 -->
+            <a href="event-detail.html?id=big-data" class="flex group">
+              <img src="https://picsum.photos/160/160?random=24" alt="大数据技术与应用讲座" class="w-24 h-24 rounded-lg object-cover mr-4">
+              <div>
+                <h4 class="font-medium group-hover:text-blue-600 transition-colors">大数据技术与应用讲座</h4>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-calendar-o mr-1"></i> 2025-11-05 15:00</p>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-map-marker mr-1"></i> 学术报告厅B</p>
+              </div>
+            </a>
+            
+            <!-- 相关活动2 -->
+            <a href="event-detail.html?id=ai-competition" class="flex group">
+              <img src="https://picsum.photos/160/160?random=25" alt="校园人工智能创新大赛" class="w-24 h-24 rounded-lg object-cover mr-4">
+              <div>
+                <h4 class="font-medium group-hover:text-blue-600 transition-colors">校园人工智能创新大赛</h4>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-calendar-o mr-1"></i> 2025-11-12 09:00</p>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-map-marker mr-1"></i> 创新中心</p>
+              </div>
+            </a>
+            
+            <!-- 相关活动3 -->
+            <a href="event-detail.html?id=metaverse" class="flex group">
+              <img src="https://picsum.photos/160/160?random=26" alt="元宇宙技术与应用论坛" class="w-24 h-24 rounded-lg object-cover mr-4">
+              <div>
+                <h4 class="font-medium group-hover:text-blue-600 transition-colors">元宇宙技术与应用论坛</h4>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-calendar-o mr-1"></i> 2025-11-20 14:00</p>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-map-marker mr-1"></i> 国际交流中心</p>
+              </div>
+            </a>
+            
+            <!-- 相关活动4 -->
+            <a href="event-detail.html?id=robotics" class="flex group">
+              <img src="https://picsum.photos/160/160?random=27" alt="智能机器人技术讲座" class="w-24 h-24 rounded-lg object-cover mr-4">
+              <div>
+                <h4 class="font-medium group-hover:text-blue-600 transition-colors">智能机器人技术讲座</h4>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-calendar-o mr-1"></i> 2025-11-25 15:30</p>
+                <p class="text-xs text-gray-500 mt-1"><i class="fa fa-map-marker mr-1"></i> 工程训练中心</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 右侧操作区 -->
+      <div class="space-y-6">
+        <!-- 报名卡片 -->
+        <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+          <div class="mb-6">
+            <img id="speaker-avatar" src="https://picsum.photos/100/100?random=28" alt="主讲人照片" class="w-20 h-20 rounded-full mx-auto mb-3 object-cover">
+            <p id="speaker-name" class="text-center font-medium">张教授</p>
+            <p id="speaker-title" class="text-center text-sm text-gray-500">清华大学人工智能研究院</p>
+          </div>
+          
+          <div class="bg-blue-50 rounded-lg p-4 mb-6">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-gray-600">报名截止</span>
+              <span id="register-deadline" class="font-medium">2025-10-27 23:59</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-1">
+              <div id="register-progress" class="bg-blue-600 h-2.5 rounded-full" style="width: 64%"></div>
+            </div>
+            <p class="text-xs text-gray-500 text-right">名额已占 64%</p>
+          </div>
+          
+          <button id="register-btn" class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium mb-4">
+            立即报名
+          </button>
+          
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <button id="share-btn" class="flex items-center justify-center py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-share-alt mr-2"></i> 分享活动
+            </button>
+            <button id="notify-btn" class="flex items-center justify-center py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-bell-o mr-2"></i> 活动提醒
+            </button>
+          </div>
+          
+          <div class="border-t border-gray-100 pt-4">
+            <h4 class="font-medium mb-3">活动二维码</h4>
+            <div class="bg-white p-2 inline-block rounded-lg border border-gray-200 mx-auto flex justify-center">
+              <div id="event-qrcode" class="w-32 h-32"></div>
+            </div>
+            <p class="text-xs text-gray-500 text-center mt-2">扫码查看活动详情</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 生成活动二维码
+    document.addEventListener('DOMContentLoaded', function() {
+      // 生成二维码
+      if (typeof QRCode !== 'undefined' && document.getElementById('event-qrcode')) {
+        new QRCode(document.getElementById('event-qrcode'), {
+          text: window.location.href,
+          width: 128,
+          height: 128,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+
+      // 评分星星交互
+      const ratingStars = document.querySelectorAll('.rating-star');
+      ratingStars.forEach(star => {
+        star.addEventListener('mouseover', function() {
+          const rating = this.getAttribute('data-rating');
+          ratingStars.forEach(s => {
+            if (s.getAttribute('data-rating') <= rating) {
+              s.classList.add('active');
+            } else {
+              s.classList.remove('active');
+            }
+          });
+        });
+
+        star.addEventListener('click', function() {
+          const rating = this.getAttribute('data-rating');
+          ratingStars.forEach(s => {
+            if (s.getAttribute('data-rating') <= rating) {
+              s.classList.add('active');
+            } else {
+              s.classList.remove('active');
+            }
+          });
+        });
+      });
+
+      document.getElementById('rating-stars').addEventListener('mouseout', function() {
+        // 保持已选中的星星状态
+        let hasActive = false;
+        ratingStars.forEach(star => {
+          if (star.classList.contains('active')) {
+            hasActive = true;
+          }
+        });
+        if (!hasActive) {
+          ratingStars.forEach(star => star.classList.remove('active'));
+        }
+      });
+
+      // 收藏按钮交互
+      const collectBtn = document.getElementById('collect-btn');
+      if (collectBtn) {
+        collectBtn.addEventListener('click', function() {
+          const icon = this.querySelector('i');
+          if (icon.classList.contains('fa-heart-o')) {
+            icon.classList.remove('fa-heart-o');
+            icon.classList.add('fa-heart');
+            this.classList.add('text-red-500');
+            alert('收藏成功');
+          } else {
+            icon.classList.remove('fa-heart');
+            icon.classList.add('fa-heart-o');
+            this.classList.remove('text-red-500');
+            alert('取消收藏');
+          }
+        });
+      }
+
+      // 报名按钮交互
+      const registerBtn = document.getElementById('register-btn');
+      if (registerBtn) {
+        registerBtn.addEventListener('click', function() {
+          this.textContent = '已报名';
+          this.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+          this.classList.add('bg-green-600', 'hover:bg-green-700');
+          alert('报名成功！我们会通过短信通知您活动相关信息');
+        });
+      }
+
+      // 用户菜单交互
+      const userMenuButton = document.getElementById('user-menu-button');
+      const userDropdown = document.getElementById('user-dropdown');
+      if (userMenuButton && userDropdown) {
+        userMenuButton.addEventListener('click', function() {
+          userDropdown.classList.toggle('hidden');
+        });
+
+        // 点击外部关闭下拉菜单
+        document.addEventListener('click', function(event) {
+          if (!userMenuButton.contains(event.target) && !userDropdown.contains(event.target)) {
+            userDropdown.classList.add('hidden');
+          }
+        });
+      }
+
+      // 分享按钮交互
+      const shareBtn = document.getElementById('share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          alert('分享功能：可以通过微信、QQ、微博等方式分享');
+        });
+      }
+
+      // 提醒按钮交互
+      const notifyBtn = document.getElementById('notify-btn');
+      if (notifyBtn) {
+        notifyBtn.addEventListener('click', function() {
+          this.innerHTML = '<i class="fa fa-bell mr-2"></i> 已设置提醒';
+          this.classList.add('bg-blue-50', 'text-blue-600', 'border-blue-200');
+          alert('已设置活动提醒，活动开始前1小时将通知您');
+        });
+      }
+
+      // 查看更多评价
+      const moreCommentsBtn = document.getElementById('more-comments');
+      if (moreCommentsBtn) {
+        moreCommentsBtn.addEventListener('click', function() {
+          alert('加载更多评价功能');
+        });
+      }
+
+      // 提交评价
+      const submitReviewBtn = document.getElementById('submit-review');
+      if (submitReviewBtn) {
+        submitReviewBtn.addEventListener('click', function() {
+          const reviewContent = document.getElementById('review-content').value;
+          const hasRating = document.querySelector('.rating-star.active') !== null;
+          
+          if (!hasRating) {
+            alert('请先给出评分');
+            return;
+          }
+          
+          if (!reviewContent.trim()) {
+            alert('请输入评价内容');
+            return;
+          }
+          
+          alert('评价提交成功，感谢您的反馈！');
+          document.getElementById('review-content').value = '';
+          ratingStars.forEach(star => star.classList.remove('active'));
+        });
+      }
+    });
+  </script>
+</body>
+</html>

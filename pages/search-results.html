@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园活动平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    .club-card, .event-card {
+      transition: all 0.3s ease;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .club-card:hover, .event-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .nav-tab {
+      border-bottom: 3px solid transparent;
+    }
+    .nav-tab.active {
+      border-bottom-color: #3b82f6;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .pagination a {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.25rem;
+      margin: 0 0.25rem;
+    }
+    .pagination a.active {
+      background-color: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+    }
+    .category-tag {
+      font-size: 0.75rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+    }
+    .category-btn {
+      transition: all 0.2s ease;
+    }
+    .category-btn.active {
+      background-color: #3b82f6;
+      color: white;
+    }
+    .category-btn:not(.active) {
+      background-color: white;
+      border: 1px solid #e5e7eb;
+      color: #6b7280;
+    }
+    .category-btn:not(.active):hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+    }
+    .no-result {
+      text-align: center;
+      padding: 4rem 0;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏（通用搜索栏 - 所有页面都有） -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="https://picsum.photos/40/40?random=1" alt="Logo" class="h-10 w-auto">
+        <h1 class="text-xl font-bold text-blue-600">校园活动平台</h1>
+      </a>
+      <!-- 通用搜索栏（任意页面可搜索） -->
+      <div class="w-full md:w-1/2 relative">
+        <input 
+          type="text" 
+          class="global-search w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="搜索活动、讲座、社团..."
+          value=""
+        >
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+        <button class="search-btn absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600 px-2 py-1">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="publish-event.html" class="flex items-center text-gray-700 hover:text-blue-600">
+          <i class="fa fa-plus-circle mr-1"></i> 发布活动
+        </a>
+        <div class="relative group">
+          <button id="user-menu-button" class="flex items-center space-x-1">
+            <img src="https://picsum.photos/32/32?random=20" alt="用户头像" class="h-8 w-8 rounded-full">
+            <span class="hidden md:inline text-sm font-medium">李同学</span>
+            <i class="fa fa-angle-down text-xs"></i>
+          </button>
+          <div id="user-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden z-50">
+            <a href="my-events.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-calendar-check-o mr-2"></i>我的活动
+            </a>
+            <a href="my-clubs.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">
+              <i class="fa fa-users mr-2"></i>我的社团
+            </a>
+            <a href="settings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">设置</a>
+            <div class="border-t border-gray-100 my-1"></div>
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50">退出登录</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 二级导航 -->
+    <div class="bg-white border-t border-gray-100">
+      <div class="container mx-auto px-4">
+        <nav class="flex overflow-x-auto">
+          <a href="index.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">首页</a>
+          <a href="event-list.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">活动列表</a>
+          <a href="all-clubs.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">社团组织</a>
+          <a href="notice-list.html" class="nav-tab px-5 py-3 text-gray-600 font-medium whitespace-nowrap">校园公告</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container mx-auto px-4 mt-6 mb-16">
+    <!-- 搜索结果区域 -->
+    <div id="search-container">
+      <h2 class="text-xl font-bold mb-6">搜索结果：<span id="search-term" class="text-blue-600">篮球</span></h2>
+      
+      <!-- 活动结果区域 -->
+      <div class="mb-10">
+        <h3 class="text-lg font-semibold mb-4 flex items-center">
+          <i class="fa fa-calendar-check-o mr-2 text-blue-600"></i>相关活动
+        </h3>
+        <div id="event-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 活动结果由JS动态生成 -->
+        </div>
+      </div>
+      
+      <!-- 社团结果区域 -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4 flex items-center">
+          <i class="fa fa-users mr-2 text-blue-600"></i>相关社团
+        </h3>
+        <div id="club-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 社团结果由JS动态生成 -->
+        </div>
+      </div>
+      
+      <!-- 无结果提示（默认隐藏） -->
+      <div id="no-results" class="no-result hidden">
+        <img src="https://picsum.photos/200/200?random=300" alt="暂无结果" class="mx-auto mb-4 rounded-full">
+        <h3 class="text-xl font-bold mb-2">暂时没有相关内容</h3>
+        <p class="text-gray-600 mb-6">您搜索的内容目前还没有对应的活动或社团，敬请期待～</p>
+        <a href="index.html" class="inline-block px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
+          返回首页
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部反馈与订阅栏 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-lg font-bold mb-3">活动反馈</h3>
+          <textarea 
+            id="feedback-text"
+            class="w-full p-2 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            rows="3"
+            placeholder="请输入您的建议或反馈..."
+          ></textarea>
+          <button id="feedback-btn" class="mt-3 px-4 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700">提交反馈</button>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-3">立即订阅</h3>
+          <input 
+            id="subscribe-email"
+            type="email" 
+            class="w-full p-2 bg-gray-700 text-white rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
+            placeholder="请输入您的邮箱"
+          >
+          <button id="subscribe-btn" class="px-4 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700">订阅活动通知</button>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-3">联系我们</h3>
+          <div class="text-sm space-y-2">
+            <p><i class="fa fa-phone mr-2"></i> 010-12345678</p>
+            <p><i class="fa fa-envelope mr-2"></i> contact@school-event.com</p>
+            <p><i class="fa fa-map-marker mr-2"></i> 校园活动中心301室</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 text-center text-sm text-gray-400">
+        © 2025 校园活动平台 版权所有 | 主办单位: 校团委 学生会
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 搜索数据 - 实际项目中可从后端获取
+    const searchData = {
+      // 篮球相关数据
+      '篮球': {
+        events: [
+          {
+            id: 'basketball-match',
+            title: '校园篮球友谊赛',
+            category: '体育活动',
+            date: '2025-11-15',
+            location: '学校篮球场',
+            desc: '校队与兄弟院校篮球队的友谊交流赛，欢迎师生到场观赛助威。',
+            image: 'https://picsum.photos/600/300?random=201'
+          },
+          {
+            id: 'basketball-training',
+            title: '篮球技巧培训营',
+            category: '培训活动',
+            date: '2025-11-20',
+            location: '体育中心201室',
+            desc: '邀请校篮球队队员开展篮球技巧培训，包括运球、投篮、防守等基础技巧教学。',
+            image: 'https://picsum.photos/600/300?random=202'
+          }
+        ],
+        clubs: [
+          {
+            id: 'basketball-club',
+            title: '篮球社',
+            members: '205',
+            foundYear: '2014',
+            category: '文化体育',
+            desc: '校内最具影响力的体育社团之一，拥有5支男女代表队，每周固定训练3次，承办校级篮球联赛。',
+            image: 'https://picsum.photos/600/300?random=105',
+            tagClass: 'bg-red-100 text-red-800'
+          }
+        ]
+      },
+      // 足球相关数据
+      '足球': {
+        events: [
+          {
+            id: 'football-match',
+            title: '迎新杯足球赛',
+            category: '体育活动',
+            date: '2025-10-25',
+            location: '学校足球场',
+            desc: '面向新生的足球比赛，各学院组队参赛，优胜队伍将获得校队选拔资格。',
+            image: 'https://picsum.photos/600/300?random=203'
+          }
+        ],
+        clubs: [
+          {
+            id: 'football-club',
+            title: '足球协会',
+            members: '186',
+            foundYear: '2013',
+            category: '文化体育',
+            desc: '校内历史悠久的体育社团，常年开展训练和友谊赛，多次获得市级大学生足球比赛奖项。',
+            image: 'https://picsum.photos/600/300?random=106',
+            tagClass: 'bg-green-100 text-green-800'
+          }
+        ]
+      },
+      // 网球相关数据
+      '网球': {
+        events: [
+          {
+            id: 'tennis-workshop',
+            title: '网球入门体验课',
+            category: '体验活动',
+            date: '2025-11-05',
+            location: '网球场',
+            desc: '针对网球初学者的体验课程，提供球拍借用，专业教练指导基础动作。',
+            image: 'https://picsum.photos/600/300?random=204'
+          }
+        ],
+        clubs: [
+          {
+            id: 'tennis-club',
+            title: '网球社',
+            members: '78',
+            foundYear: '2017',
+            category: '文化体育',
+            desc: '专注于网球运动推广，拥有4片标准网球场使用权，定期组织会员训练和校内比赛。',
+            image: 'https://picsum.photos/600/300?random=107',
+            tagClass: 'bg-yellow-100 text-yellow-800'
+          }
+        ]
+      }
+    };
+
+    // 通用搜索功能
+    function handleSearch() {
+      const searchInput = document.querySelector('.global-search');
+      const keyword = searchInput.value.trim();
+      if (keyword) {
+        // 跳转到搜索结果页并带上关键词参数
+        window.location.href = `search-results.html?keyword=${encodeURIComponent(keyword)}`;
+      }
+    }
+
+    // 搜索按钮和回车事件
+    document.querySelector('.search-btn').addEventListener('click', handleSearch);
+    document.querySelector('.global-search').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') handleSearch();
+    });
+
+    // 页面加载时处理搜索结果
+    document.addEventListener('DOMContentLoaded', function() {
+      // 获取URL中的搜索关键词
+      const urlParams = new URLSearchParams(window.location.search);
+      const keyword = urlParams.get('keyword') || '';
+      
+      // 显示搜索关键词
+      document.getElementById('search-term').textContent = keyword;
+      document.querySelector('.global-search').value = keyword;
+      
+      // 获取结果容器
+      const eventContainer = document.getElementById('event-results');
+      const clubContainer = document.getElementById('club-results');
+      const noResults = document.getElementById('no-results');
+      
+      // 清空容器
+      eventContainer.innerHTML = '';
+      clubContainer.innerHTML = '';
+      
+      // 检查是否有对应数据
+      if (searchData[keyword]) {
+        // 显示活动结果
+        searchData[keyword].events.forEach(event => {
+          eventContainer.innerHTML += `
+            <div class="event-card bg-white shadow-sm">
+              <div class="relative">
+                <img src="${event.image}" alt="${event.title}" class="w-full h-48 object-cover">
+                <div class="absolute top-3 left-3 bg-blue-600 text-white text-xs px-2 py-1 rounded">${event.category}</div>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-lg mb-1">
+                  <a href="event-detail.html?id=${event.id}" class="hover:text-blue-600">${event.title}</a>
+                </h3>
+                <div class="flex items-center text-sm text-gray-500 mb-2">
+                  <span class="mr-3"><i class="fa fa-calendar mr-1"></i> ${event.date}</span>
+                  <span><i class="fa fa-map-marker mr-1"></i> ${event.location}</span>
+                </div>
+                <p class="text-gray-600 text-sm mb-3">${event.desc}</p>
+                <button class="w-full py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
+                  查看详情
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        
+        // 显示社团结果
+        searchData[keyword].clubs.forEach(club => {
+          clubContainer.innerHTML += `
+            <div class="club-card bg-white shadow-sm">
+              <div class="relative">
+                <img src="${club.image}" alt="${club.title}" class="w-full h-48 object-cover">
+                <div class="absolute top-3 right-3">
+                  <button class="bg-white/80 hover:bg-white text-gray-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-lg mb-1">
+                  <a href="club-detail.html?id=${club.id}" class="hover:text-blue-600">${club.title}</a>
+                </h3>
+                <div class="flex items-center text-sm text-gray-500 mb-2">
+                  <span class="mr-3"><i class="fa fa-users mr-1"></i> ${club.members}名成员</span>
+                  <span><i class="fa fa-calendar mr-1"></i> 成立于${club.foundYear}年</span>
+                </div>
+                <p class="text-gray-600 text-sm mb-3">${club.desc}</p>
+                <div class="flex justify-between items-center">
+                  <span class="category-tag ${club.tagClass}">${club.category}</span>
+                  <button class="follow-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700 transition-colors">关注</button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        
+        // 隐藏无结果提示
+        noResults.classList.add('hidden');
+      } else {
+        // 无结果时显示提示
+        noResults.classList.remove('hidden');
+      }
+
+      // 社团关注按钮功能
+      document.querySelectorAll('.follow-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const isFollowing = this.innerHTML.includes('已关注');
+          if (isFollowing) {
+            this.innerHTML = '关注';
+            this.classList.remove('bg-gray-200', 'text-gray-700');
+            this.classList.add('bg-blue-600', 'text-white');
+          } else {
+            this.innerHTML = '已关注';
+            this.classList.remove('bg-blue-600', 'text-white');
+            this.classList.add('bg-gray-200', 'text-gray-700');
+          }
+        });
+      });
+    });
+
+    // 用户菜单功能
+    document.getElementById('user-menu-button').addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.toggle('hidden');
+    });
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('user-dropdown');
+      const btn = document.getElementById('user-menu-button');
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // 反馈功能
+    document.getElementById('feedback-btn').addEventListener('click', function() {
+      const feedbackText = document.getElementById('feedback-text').value.trim();
+      if (feedbackText) {
+        alert('感谢您的反馈！我们会认真听取您的建议。');
+        document.getElementById('feedback-text').value = '';
+      } else {
+        alert('请输入反馈内容后再提交');
+      }
+    });
+
+    // 订阅功能
+    document.getElementById('subscribe-btn').addEventListener('click', function() {
+      const email = document.getElementById('subscribe-email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email && emailRegex.test(email)) {
+        alert('订阅成功！您将收到最新的活动通知。');
+        document.getElementById('subscribe-email').value = '';
+      } else {
+        alert('请输入有效的邮箱地址');
+      }
+    });
+  </script>
+</body>
+</html>
